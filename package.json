@@ -43,6 +43,7 @@
     "nuxt-og-image": "^7.2.1",
     "nuxt-schema-org": "^7.1.2",
     "pg": "^8.23.1",
+    "postgres": "^4.1.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "unhead": "^3.5.4",

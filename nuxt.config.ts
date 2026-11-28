@@ -119,7 +119,7 @@ export default defineNuxtConfig({
   routeRules: {
     '/': { isr: 60 },
     '/blog': { isr: 60 },
-    '/about': { prerender: true },
+    '/about': { isr: 3600 },
     '/privacy': { isr: 3600 },
     '/cookies': { isr: 3600 },
     '/posts/**': { isr: 300 },
