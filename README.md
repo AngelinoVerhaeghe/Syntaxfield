@@ -55,6 +55,15 @@ npm run dev
 
 On Vercel, `DATABASE_URL` (Neon) and `BLOB_READ_WRITE_TOKEN` (Blob) are added automatically when you connect the storage.
 
+## Deploying to Vercel
+
+1. Import the GitHub repository in Vercel (framework preset: Nuxt). Every merge to `main` then deploys to production.
+2. In the project's **Storage** tab, connect a **Neon** Postgres database and a **Blob** store with **public** access (cover images are served from it).
+3. Create a second GitHub OAuth app for the live site, with callback `https://<your-domain>/auth/github`.
+4. Add the environment variables from the table above, with `NUXT_SITE_URL` set to the live address and a new `NUXT_APP_SECRET`.
+5. Redeploy. Database migrations run during the build, so the tables are created on the first deploy that can reach the database.
+6. Sign in at `/login` and add the categories under **Admin → Categories** (the seed task only runs in development).
+
 ## SEO
 
 - Every public page sets its title, description, canonical link, Open Graph and X/Twitter tags through `usePageSeo()` (`app/composables/usePageSeo.ts`).
