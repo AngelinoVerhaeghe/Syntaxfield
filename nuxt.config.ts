@@ -2,7 +2,18 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
   devtools: { enabled: true },
-  modules: ['@nuxt/ui', '@nuxthub/core', 'nuxt-auth-utils', '@nuxtjs/mdc'],
+  modules: [
+    '@nuxt/ui',
+    // Already used by Nuxt UI; listed so nuxt-og-image can use the same fonts
+    '@nuxt/fonts',
+    '@nuxthub/core',
+    'nuxt-auth-utils',
+    '@nuxtjs/mdc',
+    '@nuxtjs/sitemap',
+    '@nuxtjs/robots',
+    'nuxt-schema-org',
+    'nuxt-og-image'
+  ],
   css: ['~/assets/css/main.css'],
 
   app: {
@@ -24,12 +35,50 @@ export default defineNuxtConfig({
     storageKey: 'syntaxfield-color-mode'
   },
 
-  // Self-hosted at build time from Bunny Fonts (no Google requests from visitors)
+  // Self-hosted at build time from Bunny Fonts (no Google requests from visitors).
+  // `global` also makes them available to the social preview images (nuxt-og-image).
   fonts: {
     families: [
-      { name: 'Bangers', provider: 'bunny', weights: [400] },
-      { name: 'Quicksand', provider: 'bunny', weights: [400, 500, 600, 700] }
+      { name: 'Bangers', provider: 'bunny', weights: [400], global: true },
+      { name: 'Quicksand', provider: 'bunny', weights: [400, 500, 600, 700], global: true }
     ]
+  },
+
+  // Used for canonical links, the sitemap, structured data and social preview images.
+  // Set NUXT_SITE_URL to the live address (e.g. https://syntaxfield.dev) in production.
+  site: {
+    url: 'http://localhost:3000',
+    name: 'Syntaxfield',
+    description: 'A comic-book style knowledge hub for developers: tools, trends, UI, UX and programming languages.',
+    defaultLocale: 'en'
+  },
+
+  // robots.txt: keep crawlers out of the admin and the login flow. The API stays
+  // crawlable (pages load data from it) but is marked noindex in routeRules.
+  robots: {
+    disallow: ['/admin', '/auth']
+  },
+
+  // Static pages are found automatically; posts and categories come from the database
+  sitemap: {
+    sources: ['/api/__sitemap__/urls'],
+    exclude: ['/admin/**', '/login']
+  },
+
+  // Who publishes the site, for every page's structured data (no personal details)
+  schemaOrg: {
+    identity: {
+      type: 'Organization',
+      name: 'Syntaxfield'
+    }
+  },
+
+  // Comic-style preview cards (app/components/OgImage), 1200x630 like most social sites expect
+  ogImage: {
+    defaults: {
+      width: 1200,
+      height: 630
+    }
   },
 
   hub: {
@@ -75,6 +124,10 @@ export default defineNuxtConfig({
     '/cookies': { isr: 3600 },
     '/posts/**': { isr: 300 },
     '/category/**': { isr: 300 },
-    '/admin/**': { ssr: false }
+    '/rss.xml': { isr: 600 },
+    '/admin/**': { ssr: false },
+    // Crawlable, but kept out of search results and the sitemap
+    '/login': { robots: false },
+    '/api/**': { robots: false }
   }
 })

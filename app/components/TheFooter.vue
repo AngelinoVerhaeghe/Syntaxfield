@@ -39,6 +39,12 @@ const { openSettings } = useCookieConsent()
                 {{ page.name }}
               </NuxtLink>
             </li>
+            <li>
+              <a href="/rss.xml" class="group inline-flex items-center gap-1 font-semibold text-ink-soft transition hover:text-ink">
+                <UIcon name="i-lucide-rss" class="transition-transform group-hover:rotate-12" />
+                RSS feed
+              </a>
+            </li>
           </ul>
         </div>
 

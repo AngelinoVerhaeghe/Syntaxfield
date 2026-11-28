@@ -8,8 +8,10 @@ const latestPosts = computed(() => posts.value?.slice(1, 4) ?? [])
 // Cards slide in from alternating sides
 const directions = ['left', 'up', 'right'] as const
 
-useSeoMeta({
-  description: 'A knowledge hub for developers: tools, trends, UI, UX and programming languages.'
+usePageSeo({
+  description: 'A comic-book style knowledge hub for developers: tools, trends, UI, UX and programming languages.',
+  cardTitle: 'Tools, trends and tales from the code field',
+  kicker: 'Issue #01 · The Syntaxfield journal'
 })
 </script>
 

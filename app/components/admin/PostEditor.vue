@@ -10,6 +10,9 @@ const form = reactive({
   excerpt: props.initial?.excerpt ?? '',
   content: props.initial?.content ?? '',
   coverImage: props.initial?.coverImage ?? null,
+  coverAlt: props.initial?.coverAlt ?? '',
+  seoTitle: props.initial?.seoTitle ?? '',
+  seoDescription: props.initial?.seoDescription ?? '',
   categoryId: props.initial?.categoryId ?? null,
   status: props.initial?.status ?? 'draft'
 })
@@ -39,12 +42,37 @@ async function uploadCover(e: Event) {
 }
 
 function submit() {
-  emit('save', { ...form, slug: form.slug || undefined, excerpt: form.excerpt || undefined })
+  emit('save', {
+    ...form,
+    slug: form.slug || undefined,
+    excerpt: form.excerpt || undefined,
+    coverAlt: form.coverAlt || null,
+    seoTitle: form.seoTitle || null,
+    seoDescription: form.seoDescription || null
+  })
+}
+
+// Live preview of how the post shows up in search results
+const site = useSiteConfig()
+const previewSlug = computed(() => (form.slug || form.title)
+  .toLowerCase()
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/(^-|-$)/g, '') || 'your-post')
+const previewUrl = computed(() => `${site.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} › posts › ${previewSlug.value}`)
+const previewTitle = computed(() => `${form.seoTitle || form.title || 'Your post title'} · Syntaxfield`)
+const previewDescription = computed(() => form.seoDescription || form.excerpt || 'Add an excerpt or a search description to control this text.')
+
+// Search engines cut titles around 60 characters and descriptions around 160
+function counterClass(length: number, ideal: number, max: number) {
+  if (length > max) return 'text-rose-deep'
+  if (length > ideal) return 'text-[#b7791f] dark:text-[#f6c768]'
+  return 'text-ink-soft'
 }
 </script>
 
 <template>
-  <form class="grid gap-8 xl:grid-cols-[minmax(0,1fr)_22rem]" @submit.prevent="submit">
+  <form class="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_22rem]" @submit.prevent="submit">
     <!-- Main column -->
     <AdminPanel title="Content">
       <div class="space-y-6">
@@ -91,8 +119,36 @@ function submit() {
       </div>
     </AdminPanel>
 
+    <!-- Search and social -->
+    <AdminPanel title="Search & social" class="xl:col-start-1 [animation-delay:150ms]">
+      <div class="space-y-5">
+        <UFormField label="Search title" help="Optional. Replaces the title in Google results, browser tabs and shared links.">
+          <template #hint>
+            <span :class="counterClass(form.seoTitle.length, 60, 70)" class="text-xs font-semibold">{{ form.seoTitle.length }}/60</span>
+          </template>
+          <UInput v-model="form.seoTitle" :maxlength="70" :placeholder="form.title" class="w-full" />
+        </UFormField>
+
+        <UFormField label="Search description" help="Optional. Replaces the excerpt in Google results and shared links.">
+          <template #hint>
+            <span :class="counterClass(form.seoDescription.length, 160, 200)" class="text-xs font-semibold">{{ form.seoDescription.length }}/160</span>
+          </template>
+          <UTextarea v-model="form.seoDescription" :rows="2" :maxlength="200" autoresize :placeholder="form.excerpt" class="w-full" />
+        </UFormField>
+
+        <div>
+          <p class="mb-2 font-semibold text-ink">Search preview</p>
+          <div class="rounded-xl border-2 border-line bg-paper p-4">
+            <p class="truncate text-sm text-ink-soft">{{ previewUrl }}</p>
+            <p class="mt-1 line-clamp-1 text-lg font-semibold text-lavender-deep">{{ previewTitle }}</p>
+            <p class="mt-1 line-clamp-2 text-sm text-ink-soft">{{ previewDescription }}</p>
+          </div>
+        </div>
+      </div>
+    </AdminPanel>
+
     <!-- Side column -->
-    <div class="space-y-8">
+    <div class="space-y-8 xl:col-start-2 xl:row-span-2 xl:row-start-1">
       <AdminPanel title="Publishing" class="[animation-delay:100ms]">
         <div class="space-y-5">
           <UFormField label="Status">
@@ -115,6 +171,9 @@ function submit() {
           PNG, JPG, WebP or GIF, up to 4 MB
           <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="sr-only" @change="uploadCover">
         </label>
+        <UFormField v-if="form.coverImage" label="Alt text" help="Describe the image for screen readers and image search." class="mt-4">
+          <UInput v-model="form.coverAlt" :maxlength="300" placeholder="e.g. A terminal window with colourful output" class="w-full" />
+        </UFormField>
       </AdminPanel>
 
       <div class="flex flex-wrap gap-3">

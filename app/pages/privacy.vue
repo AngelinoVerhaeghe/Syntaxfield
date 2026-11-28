@@ -1,7 +1,9 @@
 <script setup lang="ts">
-useSeoMeta({
+usePageSeo({
   title: 'Privacy policy',
-  description: 'Which personal data Syntaxfield handles, why, for how long, and what you can do about it.'
+  description: 'Which personal data Syntaxfield handles, why, for how long, and what you can do about it.',
+  kicker: 'The fine print',
+  accent: '#dceefa'
 })
 
 const { openSettings } = useCookieConsent()

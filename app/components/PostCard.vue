@@ -24,7 +24,7 @@ const excerpt = computed(() => {
 <template>
   <article class="group comic-panel relative flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:-rotate-1 hover:shadow-comic-lg">
     <NuxtLink :to="`/posts/${post.slug}`" class="relative block overflow-hidden border-b-3 border-line" tabindex="-1" aria-hidden="true">
-      <img v-if="post.coverImage" class="h-48 w-full object-cover transition duration-500 group-hover:scale-105" :src="post.coverImage" alt="">
+      <img v-if="post.coverImage" class="h-48 w-full object-cover transition duration-500 group-hover:scale-105" :src="post.coverImage" alt="" loading="lazy" decoding="async">
       <div v-else class="comic-rays h-32 w-full bg-lavender [--ray:var(--panel)]" />
     </NuxtLink>
 

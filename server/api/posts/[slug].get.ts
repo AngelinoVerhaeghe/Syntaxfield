@@ -11,7 +11,11 @@ export default defineEventHandler(async (event) => {
     excerpt: schema.posts.excerpt,
     content: schema.posts.content,
     coverImage: schema.posts.coverImage,
+    coverAlt: schema.posts.coverAlt,
+    seoTitle: schema.posts.seoTitle,
+    seoDescription: schema.posts.seoDescription,
     publishedAt: schema.posts.publishedAt,
+    updatedAt: schema.posts.updatedAt,
     category: schema.categories.name,
     categorySlug: schema.categories.slug
   })
