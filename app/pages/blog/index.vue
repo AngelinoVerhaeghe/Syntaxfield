@@ -37,10 +37,7 @@ const directions = ['left', 'up', 'right'] as const
           <PostCard :post="post" :index="index" />
         </div>
       </div>
-      <div v-else v-reveal="'pop'" class="comic-panel p-10 text-center">
-        <p class="comic-title text-4xl text-ink">No issues yet</p>
-        <p class="mt-3 text-ink-soft">The first one is still at the printer.</p>
-      </div>
+      <EmptyIssues v-else />
     </section>
   </div>
 </template>

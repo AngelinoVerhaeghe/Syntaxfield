@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { data: posts } = await useFetch('/api/posts', { key: 'posts' })
+const { data: categories } = await useFetch('/api/categories', { key: 'categories' })
 
 const featured = computed(() => posts.value?.[0])
 const latestPosts = computed(() => posts.value?.slice(1, 4) ?? [])
@@ -32,9 +33,9 @@ useSeoMeta({
         </h1>
 
         <!-- Speech bubble -->
-        <div v-reveal="{ from: 'left', delay: 300 }" class="relative mx-auto mt-10 max-w-md rounded-[2rem] border-3 border-line bg-panel px-6 py-4 shadow-comic-sm">
-          <p class="text-lg font-semibold sm:text-xl">Tools, trends and tales from the code field.</p>
-          <p class="mt-1 text-sm text-ink-soft">
+        <div v-reveal="{ from: 'left', delay: 300 }" class="relative mx-auto mt-10 max-w-lg rounded-[2rem] border-3 border-line bg-panel px-6 py-4 shadow-comic-sm">
+          <p class="text-balance text-lg font-semibold sm:text-xl">Tools, trends and tales from the code field.</p>
+          <p class="mt-1 text-balance text-sm text-ink-soft">
             <span class="dark:hidden">Heroes ship code. These are their stories.</span>
             <span class="hidden dark:inline">Villains read the docs too. These are their secrets.</span>
           </p>
@@ -43,6 +44,43 @@ useSeoMeta({
 
         <div v-reveal="{ from: 'up', delay: 450 }" class="mt-12">
           <ComicButton text="Read the blog" to="/blog" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Welcome word -->
+    <section class="mt-20 lg:mt-28">
+      <ComicHeading v-reveal="'left'" kicker="Editor's note">Welcome, reader!</ComicHeading>
+
+      <div v-reveal="{ from: 'right', delay: 100 }" class="comic-panel relative mt-8 p-6 sm:p-8 lg:p-12">
+        <ComicBurst text="Hello!" color="var(--sky)" :spikes="13" class="absolute -right-4 -top-10 w-24 rotate-12 text-base sm:-right-6 sm:w-28 lg:w-32 lg:text-lg" />
+
+        <div class="prose prose-comic max-w-3xl lg:prose-lg">
+          <p>
+            Syntaxfield is a corner of the internet for developers. It's where I write about the
+            <strong>tools</strong> I use every day, the <strong>trends</strong> worth keeping an eye on,
+            ideas around <strong>UI</strong> and <strong>UX</strong>, and the <strong>programming languages</strong>
+            that keep this job interesting.
+          </p>
+          <p>
+            Expect practical write-ups, handy snippets and the occasional opinion. New issues land here as soon
+            as the ink is dry, so grab a coffee, pick a topic and make yourself at home.
+          </p>
+        </div>
+
+        <div v-if="categories?.length" class="mt-8 border-t-3 border-dashed border-line/30 pt-6">
+          <p class="font-comic text-2xl tracking-wider text-ink">Pick a topic</p>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            <li v-for="(cat, index) in categories" :key="cat.id">
+              <NuxtLink
+                :to="`/category/${cat.slug}`"
+                :class="pastel(index)"
+                class="inline-block rounded-lg border-3 border-line px-3 py-1 font-comic text-lg tracking-wider text-ink shadow-comic-sm transition hover:-translate-y-0.5 hover:-rotate-3 active:translate-y-0 active:shadow-none"
+              >
+                {{ cat.name }}
+              </NuxtLink>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -80,11 +118,11 @@ useSeoMeta({
       </article>
     </section>
 
-    <!-- Latest posts -->
-    <section class="mt-20 lg:mt-28">
+    <!-- Latest posts (or a "coming soon" panel while there are none) -->
+    <section v-if="latestPosts.length || !featured" class="mt-20 lg:mt-28">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <ComicHeading v-reveal="'left'" kicker="Fresh issues">Latest posts</ComicHeading>
-        <PillLink v-reveal="'right'" to="/blog" color="bg-peach" class="shadow-comic-sm">
+        <PillLink v-if="latestPosts.length" v-reveal="'right'" to="/blog" color="bg-peach" class="shadow-comic-sm">
           View all
           <UIcon name="i-lucide-arrow-right" class="transition-transform group-hover:translate-x-1" />
         </PillLink>
@@ -95,10 +133,7 @@ useSeoMeta({
           <PostCard :post="post" :index="index" />
         </div>
       </div>
-      <div v-else-if="!featured" v-reveal="'pop'" class="comic-panel mt-10 p-10 text-center">
-        <p class="comic-title text-4xl text-ink">No issues yet</p>
-        <p class="mt-3 text-ink-soft">The first one is still at the printer.</p>
-      </div>
+      <EmptyIssues v-else class="mt-10" />
     </section>
   </div>
 </template>
