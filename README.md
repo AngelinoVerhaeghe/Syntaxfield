@@ -2,6 +2,35 @@
 
 A developer blog built with Nuxt 4, Nuxt UI (Tailwind CSS v4), NuxtHub (Drizzle + Blob), `nuxt-auth-utils` (GitHub OAuth) and `@nuxtjs/mdc`, with a comic-book look in a light ("hero") and dark ("villain") mode.
 
+## Screenshots
+
+The posts in these screenshots are sample content.
+
+### Site
+
+| Hero (light) | Villain (dark) |
+|---|---|
+| ![Homepage in light mode](docs/screenshots/home-light.png) | ![Homepage in dark mode](docs/screenshots/home-dark.png) |
+| ![Post page in light mode](docs/screenshots/post-light.png) | ![Post page in dark mode](docs/screenshots/post-dark.png) |
+
+### Mobile menu and cookie banner
+
+| Mobile menu (light) | Mobile menu (dark) | Cookie banner |
+|---|---|---|
+| ![Mobile drawer menu in light mode](docs/screenshots/mobile-light.png) | ![Mobile drawer menu in dark mode](docs/screenshots/mobile-dark.png) | ![Cookie banner on the blog page](docs/screenshots/cookie-banner-light.png) |
+
+### Admin
+
+| Hero (light) | Villain (dark) |
+|---|---|
+| ![Admin dashboard in light mode](docs/screenshots/dashboard-light.png) | ![Admin dashboard in dark mode](docs/screenshots/dashboard-dark.png) |
+| ![Admin posts list in light mode](docs/screenshots/posts-light.png) | ![Admin posts list in dark mode](docs/screenshots/posts-dark.png) |
+| ![Post editor in light mode](docs/screenshots/post-edit-light.png) | ![Post editor in dark mode](docs/screenshots/post-edit-dark.png) |
+
+| Sign in | Social preview image |
+|---|---|
+| ![Sign-in page](docs/screenshots/login-light.png) | ![Generated social preview card for a post](docs/screenshots/og-image.png) |
+
 ## Running locally
 
 ```bash
