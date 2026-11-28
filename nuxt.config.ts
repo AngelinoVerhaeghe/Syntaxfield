@@ -45,7 +45,22 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    adminGithubLogin: '' // via NUXT_ADMIN_GITHUB_LOGIN
+    adminGithubLogin: '', // via NUXT_ADMIN_GITHUB_LOGIN
+    // The editor's login session lasts at most a week (see the cookie policy)
+    session: {
+      maxAge: 60 * 60 * 24 * 7
+    },
+    public: {
+      // Details for the privacy and cookie policies, via NUXT_PUBLIC_LEGAL_* (see composables/useLegalDetails.ts)
+      legal: {
+        controller: '',
+        address: '',
+        email: '',
+        authorityName: '',
+        authorityUrl: '',
+        logRetention: ''
+      }
+    }
   },
 
   nitro: {
@@ -56,6 +71,8 @@ export default defineNuxtConfig({
     '/': { isr: 60 },
     '/blog': { isr: 60 },
     '/about': { prerender: true },
+    '/privacy': { isr: 3600 },
+    '/cookies': { isr: 3600 },
     '/posts/**': { isr: 300 },
     '/category/**': { isr: 300 },
     '/admin/**': { ssr: false }

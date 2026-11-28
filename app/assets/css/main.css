@@ -265,6 +265,11 @@
   50% { transform: translateY(-10px) rotate(var(--tilt, 0deg)); }
 }
 
+@keyframes comic-wiggle {
+  0%, 100% { transform: rotate(var(--tilt, -6deg)) scale(1); }
+  50% { transform: rotate(calc(var(--tilt, -6deg) * -1)) scale(1.06); }
+}
+
 @keyframes comic-slide-left {
   from { opacity: 0; transform: translateX(-28px); }
   to { opacity: 1; transform: none; }
@@ -297,6 +302,10 @@
 
 @utility animate-pop {
   animation: comic-pop 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@utility animate-wiggle {
+  animation: comic-wiggle 2.8s ease-in-out infinite;
 }
 
 @utility animate-float {
@@ -343,6 +352,7 @@
   }
 
   .animate-float,
+  .animate-wiggle,
   .animate-slide-left,
   .animate-slide-up,
   .animate-slide-down,
