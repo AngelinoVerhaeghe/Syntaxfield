@@ -1,0 +1,52 @@
+{
+  "name": "syntaxfield",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@nuxt/ui": "^4.13.1",
+    "@nuxthub/core": "^0.10.13",
+    "@nuxtjs/mdc": "^0.23.4",
+    "@tiptap/core": "^3.35.1",
+    "@tiptap/extension-bubble-menu": "^3.35.1",
+    "@tiptap/extension-code": "^3.35.1",
+    "@tiptap/extension-collaboration": "^3.35.1",
+    "@tiptap/extension-drag-handle": "^3.35.1",
+    "@tiptap/extension-drag-handle-vue-3": "^3.35.1",
+    "@tiptap/extension-floating-menu": "^3.35.1",
+    "@tiptap/extension-horizontal-rule": "^3.35.1",
+    "@tiptap/extension-image": "^3.35.1",
+    "@tiptap/extension-mention": "^3.35.1",
+    "@tiptap/extension-node-range": "^3.35.1",
+    "@tiptap/extension-placeholder": "^3.35.1",
+    "@tiptap/markdown": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "@tiptap/suggestion": "^3.35.1",
+    "@tiptap/vue-3": "^3.35.1",
+    "@vercel/blob": "^2.9.0",
+    "drizzle-orm": "^0.45.4",
+    "nuxt": "^4.7.0",
+    "nuxt-auth-utils": "^0.6.2",
+    "pg": "^8.23.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.45",
+    "vue-router": "^5.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "^1.2.161",
+    "@iconify-json/simple-icons": "^1.2.104",
+    "@tailwindcss/typography": "^0.5.20",
+    "drizzle-kit": "^0.31.11",
+    "vue-tsc": "^3.2.9"
+  }
+}
