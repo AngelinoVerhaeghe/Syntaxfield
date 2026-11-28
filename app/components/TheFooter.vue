@@ -3,7 +3,8 @@ const { data: categories } = await useFetch('/api/categories', { key: 'categorie
 
 const pages = [
   { name: 'Home', href: '/' },
-  { name: 'Blog', href: '/blog' }
+  { name: 'Blog', href: '/blog' },
+  { name: 'About', href: '/about' }
 ]
 
 const year = new Date().getFullYear()

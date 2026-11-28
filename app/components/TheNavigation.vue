@@ -8,7 +8,8 @@ const { hidden } = useHideOnScroll(header, { pinned: open })
 
 const navigation = [
   { name: 'Home', href: '/', icon: 'i-lucide-rocket' },
-  { name: 'Blog', href: '/blog', icon: 'i-lucide-book-open' }
+  { name: 'Blog', href: '/blog', icon: 'i-lucide-book-open' },
+  { name: 'About', href: '/about', icon: 'i-lucide-info' }
 ]
 
 function isCurrent(href: string) {

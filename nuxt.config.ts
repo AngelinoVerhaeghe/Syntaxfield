@@ -55,6 +55,7 @@ export default defineNuxtConfig({
   routeRules: {
     '/': { isr: 60 },
     '/blog': { isr: 60 },
+    '/about': { prerender: true },
     '/posts/**': { isr: 300 },
     '/category/**': { isr: 300 },
     '/admin/**': { ssr: false }
