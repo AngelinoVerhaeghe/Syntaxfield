@@ -72,9 +72,9 @@ function toggle(id: OptionalCategory) {
 
             <!-- Reject and accept look exactly the same: neither is the "easy" button -->
             <div class="grid shrink-0 grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
-              <button type="button" class="cookie-choice" @click="rejectAll">Reject all</button>
-              <button type="button" class="cookie-choice" @click="acceptAll">Accept all</button>
-              <button type="button" class="cookie-secondary col-span-2" @click="openSettings">
+              <button type="button" class="pick-button" @click="rejectAll">Reject all</button>
+              <button type="button" class="pick-button" @click="acceptAll">Accept all</button>
+              <button type="button" class="pick-button-outline col-span-2" @click="openSettings">
                 <UIcon name="i-lucide-settings" />
                 Let me choose
               </button>
@@ -175,9 +175,9 @@ function toggle(id: OptionalCategory) {
         <p v-if="savedOn" class="mt-5 text-sm text-ink-soft">Your current choice was saved on {{ savedOn }}.</p>
 
         <div class="mt-6 grid grid-cols-2 gap-3">
-          <button type="button" class="cookie-choice" @click="rejectAll">Reject all</button>
-          <button type="button" class="cookie-choice" @click="acceptAll">Accept all</button>
-          <button type="button" class="cookie-secondary col-span-2" @click="save({ ...choices })">
+          <button type="button" class="pick-button" @click="rejectAll">Reject all</button>
+          <button type="button" class="pick-button" @click="acceptAll">Accept all</button>
+          <button type="button" class="pick-button-outline col-span-2" @click="save({ ...choices })">
             <UIcon name="i-lucide-check" />
             Save my choices
           </button>
@@ -190,11 +190,14 @@ function toggle(id: OptionalCategory) {
 <style scoped>
 @reference '~/assets/css/main.css';
 
-.cookie-choice {
+/* Neutral class names on purpose: ad blockers hide anything called .cookie-choice
+   (EasyList Cookie, used by Brave Shields), which removed the Reject and Accept buttons. */
+
+.pick-button {
   @apply inline-flex items-center justify-center gap-2 rounded-xl border-3 border-line bg-ink px-5 py-2 font-comic text-xl tracking-wider text-paper shadow-comic-sm transition hover:-translate-y-0.5 hover:bg-lavender-deep active:translate-x-0.5 active:translate-y-0.5 active:shadow-none dark:bg-lavender-deep dark:hover:bg-rose-deep;
 }
 
-.cookie-secondary {
+.pick-button-outline {
   @apply inline-flex items-center justify-center gap-2 rounded-xl border-3 border-line bg-panel px-5 py-2 font-comic text-xl tracking-wider text-ink shadow-comic-sm transition hover:-translate-y-0.5 hover:bg-peach active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
 }
 </style>
