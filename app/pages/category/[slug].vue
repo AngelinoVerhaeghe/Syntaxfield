@@ -11,10 +11,22 @@ if (!category.value) {
   throw createError({ statusCode: 404, statusMessage: 'Category not found', fatal: true })
 }
 
-useSeoMeta({
-  title: () => category.value?.name,
-  description: () => category.value?.description ?? `Every Syntaxfield issue about ${category.value?.name}.`
+usePageSeo({
+  title: category.value?.name,
+  description: category.value?.description || `Every Syntaxfield issue about ${category.value?.name}, newest first.`,
+  kicker: 'Topic',
+  accent: '#dceefa'
 })
+
+useSchemaOrg([
+  defineBreadcrumb({
+    itemListElement: [
+      { name: 'Home', item: '/' },
+      { name: 'Blog', item: '/blog' },
+      { name: category.value?.name ?? 'Topic' }
+    ]
+  })
+])
 
 const directions = ['left', 'up', 'right'] as const
 </script>

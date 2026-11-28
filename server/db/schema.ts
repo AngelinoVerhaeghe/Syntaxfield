@@ -16,6 +16,11 @@ export const posts = pgTable('posts', {
   excerpt: text('excerpt'),
   content: text('content').notNull().default(''), // Markdown
   coverImage: text('cover_image'),
+  // Describes the cover for screen readers and image search
+  coverAlt: text('cover_alt'),
+  // Optional overrides for search results and social previews (fall back to title and excerpt)
+  seoTitle: varchar('seo_title', { length: 70 }),
+  seoDescription: varchar('seo_description', { length: 200 }),
   status: postStatus('status').notNull().default('draft'),
   categoryId: integer('category_id').references(() => categories.id, { onDelete: 'set null' }),
   publishedAt: timestamp('published_at'),

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { CONSENT_COOKIE, cookieCategories } from '~/composables/useCookieConsent'
 
-useSeoMeta({
+usePageSeo({
   title: 'Cookie policy',
-  description: 'What Syntaxfield stores in your browser, why, and how to change your mind.'
+  description: 'What Syntaxfield stores in your browser, why, and how to change your mind.',
+  kicker: 'The fine print',
+  accent: '#fde3d3'
 })
 
 const { openSettings } = useCookieConsent()

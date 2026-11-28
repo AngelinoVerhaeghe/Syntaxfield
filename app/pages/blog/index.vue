@@ -1,8 +1,20 @@
 <script setup lang="ts">
-useSeoMeta({
+usePageSeo({
   title: 'Blog',
-  description: 'Every Syntaxfield issue, newest first.'
+  description: 'Every Syntaxfield issue, newest first: tools, trends, UI, UX and programming languages for developers.',
+  cardTitle: 'The Blog',
+  kicker: 'The complete archive',
+  accent: '#d9f0e5'
 })
+
+useSchemaOrg([
+  defineBreadcrumb({
+    itemListElement: [
+      { name: 'Home', item: '/' },
+      { name: 'Blog' }
+    ]
+  })
+])
 
 const { data: posts } = await useFetch('/api/posts', { key: 'posts' })
 const { data: categories } = await useFetch('/api/categories', { key: 'categories' })

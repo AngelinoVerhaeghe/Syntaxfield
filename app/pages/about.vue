@@ -1,7 +1,9 @@
 <script setup lang="ts">
-useSeoMeta({
+usePageSeo({
   title: 'About',
-  description: 'What Syntaxfield is about: a comic-book style blog for developers about tools, trends, UI, UX and programming languages.'
+  description: 'What Syntaxfield is about: a comic-book style blog for developers about tools, trends, UI, UX and programming languages.',
+  kicker: 'Behind the panels',
+  accent: '#fde3d3'
 })
 
 const topics = [

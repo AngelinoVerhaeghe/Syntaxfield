@@ -21,6 +21,16 @@ npm run dev
 | `NUXT_APP_SECRET` | `openssl rand -base64 32` (replaces the old `NUXT_SESSION_PASSWORD`) |
 | `NUXT_OAUTH_GITHUB_CLIENT_ID` / `_SECRET` | GitHub OAuth app, callback `http://localhost:3000/auth/github` |
 | `NUXT_ADMIN_GITHUB_LOGIN` | The only GitHub user allowed to sign in |
+| `NUXT_SITE_URL` | The live address (e.g. `https://syntaxfield.dev`), used for canonical links, the sitemap, RSS and social preview images |
 | `NUXT_PUBLIC_LEGAL_*` | Details for the privacy and cookie policies (controller, email, data protection authority, log retention, optional address). Kept out of the code on purpose; until they're set the policies show a "Draft" notice. |
 
 On Vercel, `DATABASE_URL` (Neon) and `BLOB_READ_WRITE_TOKEN` (Blob) are added automatically when you connect the storage.
+
+## SEO
+
+- Every public page sets its title, description, canonical link, Open Graph and X/Twitter tags through `usePageSeo()` (`app/composables/usePageSeo.ts`).
+- Social preview images are generated per page and post from `app/components/OgImage/Comic.takumi.vue` (nuxt-og-image with Takumi).
+- `/sitemap.xml` lists the static pages plus published posts and categories (`server/api/__sitemap__/urls.ts`); `/robots.txt` keeps crawlers out of `/admin` and `/auth`, and links the sitemap.
+- Posts carry `BlogPosting` and breadcrumb structured data (nuxt-schema-org).
+- `/rss.xml` is an RSS 2.0 feed of the 20 newest posts.
+- In the editor, each post has an optional search title, search description and cover alt text, with a live search preview.

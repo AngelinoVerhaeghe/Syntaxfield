@@ -6,6 +6,9 @@ export const postInput = z.object({
   excerpt: z.string().max(500).optional(),
   content: z.string().default(''),
   coverImage: z.string().optional().nullable(),
+  coverAlt: z.string().max(300).optional().nullable(),
+  seoTitle: z.string().max(70).optional().nullable(),
+  seoDescription: z.string().max(200).optional().nullable(),
   status: z.enum(['draft', 'published']).default('draft'),
   categoryId: z.number().int().optional().nullable()
 })

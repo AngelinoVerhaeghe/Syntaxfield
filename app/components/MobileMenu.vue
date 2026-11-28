@@ -172,6 +172,7 @@ onBeforeUnmount(() => {
               <ul class="flex flex-wrap gap-x-4 gap-y-2">
                 <li><NuxtLink to="/privacy" class="font-semibold underline decoration-2 underline-offset-2 hover:text-ink" @click="close">Privacy policy</NuxtLink></li>
                 <li><NuxtLink to="/cookies" class="font-semibold underline decoration-2 underline-offset-2 hover:text-ink" @click="close">Cookie policy</NuxtLink></li>
+                <li><a href="/rss.xml" class="font-semibold underline decoration-2 underline-offset-2 hover:text-ink">RSS feed</a></li>
                 <li>
                   <button type="button" class="inline-flex items-center gap-1 font-semibold underline decoration-2 underline-offset-2 hover:text-ink" @click="cookieSettings">
                     Cookie settings
