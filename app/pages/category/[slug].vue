@@ -44,10 +44,7 @@ const directions = ['left', 'up', 'right'] as const
           <PostCard :post="post" :index="index" />
         </div>
       </div>
-      <div v-else v-reveal="'pop'" class="comic-panel p-10 text-center">
-        <p class="comic-title text-4xl text-ink">Nothing here yet</p>
-        <p class="mt-3 text-ink-soft">No issues in this topic so far.</p>
-      </div>
+      <EmptyIssues v-else title="Nothing here yet" text="No posts in this topic so far. The first one is on its way!" />
     </section>
   </div>
 </template>
