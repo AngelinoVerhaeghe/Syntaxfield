@@ -21,5 +21,6 @@ npm run dev
 | `NUXT_APP_SECRET` | `openssl rand -base64 32` (replaces the old `NUXT_SESSION_PASSWORD`) |
 | `NUXT_OAUTH_GITHUB_CLIENT_ID` / `_SECRET` | GitHub OAuth app, callback `http://localhost:3000/auth/github` |
 | `NUXT_ADMIN_GITHUB_LOGIN` | The only GitHub user allowed to sign in |
+| `NUXT_PUBLIC_LEGAL_*` | Details for the privacy and cookie policies (controller, email, data protection authority, log retention, optional address). Kept out of the code on purpose; until they're set the policies show a "Draft" notice. |
 
 On Vercel, `DATABASE_URL` (Neon) and `BLOB_READ_WRITE_TOKEN` (Blob) are added automatically when you connect the storage.
