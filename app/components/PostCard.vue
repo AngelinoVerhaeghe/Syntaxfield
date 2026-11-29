@@ -23,20 +23,20 @@ const excerpt = computed(() => {
 
 <template>
   <article class="group comic-panel relative flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:-rotate-1 hover:shadow-comic-lg">
-    <NuxtLink :to="`/posts/${post.slug}`" class="relative block overflow-hidden border-b-3 border-line" tabindex="-1" aria-hidden="true">
-      <img v-if="post.coverImage" class="h-48 w-full object-cover transition duration-500 group-hover:scale-105" :src="post.coverImage" alt="" loading="lazy" decoding="async">
+    <!-- Covers are drawn at 1200x630 with text in them, so they're shown whole and nothing sits on top -->
+    <NuxtLink :to="`/posts/${post.slug}`" class="block overflow-hidden border-b-3 border-line" tabindex="-1" aria-hidden="true">
+      <img v-if="post.coverImage" class="aspect-[40/21] w-full object-cover transition duration-500 group-hover:scale-105" :src="post.coverImage" alt="" loading="lazy" decoding="async">
       <div v-else class="comic-rays h-32 w-full bg-lavender [--ray:var(--panel)]" />
     </NuxtLink>
 
-    <span v-if="post.category" :class="pastel(index)" class="comic-caption absolute left-4 top-4 -rotate-3">
-      {{ post.category }}
-    </span>
-
     <div class="flex flex-1 flex-col p-6">
-      <p class="text-xs font-semibold uppercase tracking-widest text-ink-soft">
-        {{ formatDate(post.publishedAt) }}
-      </p>
-      <h3 class="mt-2 font-comic text-3xl leading-none tracking-wide text-ink">
+      <div class="flex flex-wrap items-center gap-3">
+        <span v-if="post.category" :class="pastel(index)" class="comic-caption -rotate-3">{{ post.category }}</span>
+        <p class="text-xs font-semibold uppercase tracking-widest text-ink-soft">
+          {{ formatDate(post.publishedAt) }}
+        </p>
+      </div>
+      <h3 class="mt-3 font-comic text-3xl leading-none tracking-wide text-ink">
         <NuxtLink :to="`/posts/${post.slug}`" class="transition hover:text-lavender-deep">{{ post.title }}</NuxtLink>
       </h3>
       <p class="py-4 text-sm leading-relaxed text-ink-soft">{{ excerpt }}</p>
