@@ -1,0 +1,50 @@
+# Every merge to main deploys straight to production (Vercel), so pull requests
+# are checked first: types, that the migrations match the schema, and a full build.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# A new push to the same branch cancels the run that's still going
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Typecheck, migrations and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # Also runs `nuxt prepare` (postinstall), which generates the types
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # A schema change without its migration would break the next deploy's database
+      - name: Migrations match the schema
+        run: |
+          npx nuxt db generate
+          if [ -n "$(git status --porcelain server/db/migrations)" ]; then
+            echo "::error::server/db/schema.ts changed without a migration. Run 'npx nuxt db generate' and commit server/db/migrations."
+            git status --short server/db/migrations
+            exit 1
+          fi
+
+      # Uses a throwaway PGlite database, so this also applies every migration from scratch
+      - name: Build
+        run: npm run build
