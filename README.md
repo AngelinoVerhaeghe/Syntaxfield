@@ -71,4 +71,5 @@ On Vercel, `DATABASE_URL` (Neon) and `BLOB_READ_WRITE_TOKEN` (Blob) are added au
 - `/sitemap.xml` lists the static pages plus published posts, categories and tags (`server/api/__sitemap__/urls.ts`); `/robots.txt` keeps crawlers out of `/admin` and `/auth`, and links the sitemap.
 - Posts carry `BlogPosting` and breadcrumb structured data (nuxt-schema-org).
 - `/rss.xml` is an RSS 2.0 feed of the 20 newest posts.
+- `/search` (Postgres full-text search, `server/api/search.get.ts`) is marked noindex and left out of the sitemap, since its results depend on the query.
 - In the editor, each post has an optional search title, search description and cover alt text, with a live search preview.

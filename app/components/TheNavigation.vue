@@ -11,6 +11,8 @@ const navigation = [
   { name: 'Blog', href: '/blog', icon: 'i-lucide-book-open' },
   { name: 'About', href: '/about', icon: 'i-lucide-info' }
 ]
+// Phones have no room for the search button in the header, so it's in the drawer instead
+const mobileNavigation = [...navigation, { name: 'Search', href: '/search', icon: 'i-lucide-search' }]
 
 function isCurrent(href: string) {
   if (href === '/') return route.path === '/'
@@ -45,6 +47,15 @@ watch(() => route.fullPath, () => open.value = false)
         </ul>
 
         <div class="flex items-center gap-2">
+          <NuxtLink
+            to="/search"
+            :aria-current="route.path === '/search' ? 'page' : undefined"
+            :class="route.path === '/search' ? 'bg-lavender -rotate-3' : 'bg-panel hover:-rotate-6 hover:bg-lemon'"
+            class="hidden h-11 w-11 items-center justify-center rounded-xl border-3 border-line text-ink shadow-comic-sm transition active:translate-x-0.5 active:translate-y-0.5 active:shadow-none sm:flex"
+          >
+            <span class="sr-only">Search</span>
+            <UIcon name="i-lucide-search" class="size-6" />
+          </NuxtLink>
           <ThemeSwitch />
 
           <!-- Mobile -->
@@ -62,7 +73,7 @@ watch(() => route.fullPath, () => open.value = false)
         </div>
       </div>
 
-      <MobileMenu v-model:open="open" :navigation="navigation" :is-current="isCurrent" />
+      <MobileMenu v-model:open="open" :navigation="mobileNavigation" :is-current="isCurrent" />
     </nav>
   </header>
 </template>
