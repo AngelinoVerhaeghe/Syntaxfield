@@ -62,7 +62,7 @@ export default defineNuxtConfig({
   // Static pages are found automatically; posts and categories come from the database
   sitemap: {
     sources: ['/api/__sitemap__/urls'],
-    exclude: ['/admin/**', '/login']
+    exclude: ['/admin/**', '/login', '/search']
   },
 
   // Who publishes the site, for every page's structured data (no personal details)
@@ -129,6 +129,8 @@ export default defineNuxtConfig({
     '/admin/**': { ssr: false },
     // Crawlable, but kept out of search results and the sitemap
     '/login': { robots: false },
+    // Results depend on the query, so the page is rendered per request and kept out of search engines
+    '/search': { robots: false },
     '/api/**': { robots: false }
   }
 })
