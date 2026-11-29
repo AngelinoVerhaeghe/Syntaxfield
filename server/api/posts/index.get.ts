@@ -20,6 +20,7 @@ export default defineEventHandler(async (event) => {
     excerpt: schema.posts.excerpt,
     coverImage: schema.posts.coverImage,
     publishedAt: schema.posts.publishedAt,
+    readingMinutes,
     category: schema.categories.name,
     categorySlug: schema.categories.slug
   })

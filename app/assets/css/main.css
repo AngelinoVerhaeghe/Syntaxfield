@@ -396,6 +396,8 @@
   font-family: Bangers, Impact, 'Arial Narrow', sans-serif;
   font-weight: 400;
   letter-spacing: 0.03em;
+  /* Room above a heading reached from the table of contents, in case the sticky header shows */
+  scroll-margin-top: 7rem;
 }
 
 .prose-comic :where(h1, h2, h3, h4) a {

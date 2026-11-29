@@ -7,6 +7,7 @@ const props = withDefaults(defineProps<{
     excerpt: string | null
     coverImage: string | null
     publishedAt: string | Date | null
+    readingMinutes?: number
     category: string | null
   }
   // Rotates through pastel badge colors so a grid of cards isn't one note
@@ -33,7 +34,7 @@ const excerpt = computed(() => {
       <div class="flex flex-wrap items-center gap-3">
         <span v-if="post.category" :class="pastel(index)" class="comic-caption -rotate-3">{{ post.category }}</span>
         <p class="text-xs font-semibold uppercase tracking-widest text-ink-soft">
-          {{ formatDate(post.publishedAt) }}
+          {{ formatDate(post.publishedAt) }}<template v-if="post.readingMinutes"> · {{ post.readingMinutes }} min read</template>
         </p>
       </div>
       <h3 class="mt-3 font-comic text-3xl leading-none tracking-wide text-ink">

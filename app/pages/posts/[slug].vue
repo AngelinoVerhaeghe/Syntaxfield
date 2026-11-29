@@ -24,6 +24,11 @@ useSeoMeta({
   articleTag: p.tags.length ? p.tags.map(tag => tag.name) : undefined
 })
 
+// The table of contents: the post's ## and ### headings (### nested under their ##),
+// read from the same parse that renders the body, so the links match the heading ids
+const markdownOptions = { toc: { depth: 2, searchDepth: 2 }, contentHeading: false }
+interface TocLink { id: string, text: string, depth: number, children?: TocLink[] }
+
 useSchemaOrg([
   defineArticle({
     '@type': 'BlogPosting',
@@ -33,7 +38,8 @@ useSchemaOrg([
     ...(p.coverImage ? { image: p.coverImage } : {}),
     ...(p.publishedAt ? { datePublished: new Date(p.publishedAt).toISOString() } : {}),
     ...(p.category ? { articleSection: [p.category] } : {}),
-    ...(p.tags.length ? { keywords: p.tags.map(tag => tag.name) } : {})
+    ...(p.tags.length ? { keywords: p.tags.map(tag => tag.name) } : {}),
+    timeRequired: `PT${p.readingMinutes}M`
   }),
   defineBreadcrumb({
     itemListElement: [
@@ -63,15 +69,37 @@ useSchemaOrg([
           {{ post.category }}
         </NuxtLink>
 
-        <p class="text-xs font-semibold uppercase tracking-widest text-ink-soft">{{ formatDate(post.publishedAt) }}</p>
+        <p class="text-xs font-semibold uppercase tracking-widest text-ink-soft">{{ formatDate(post.publishedAt) }} · {{ post.readingMinutes }} min read</p>
         <h1 class="comic-title mt-3 text-5xl text-ink sm:text-6xl">{{ post.title }}</h1>
         <p v-if="post.excerpt" class="mt-5 text-lg text-ink-soft">{{ post.excerpt }}</p>
 
         <img v-if="post.coverImage" :src="post.coverImage" :alt="post.coverAlt ?? ''" class="mt-8 aspect-[40/21] w-full rounded-2xl border-3 border-line object-cover shadow-comic">
 
-        <div class="prose prose-comic mt-10 max-w-none lg:prose-lg">
-          <MDC :value="post.content" />
-        </div>
+        <MDC :value="post.content" :partial="false" :parser-options="markdownOptions">
+          <template #default="{ body, data, toc }">
+            <!-- Only worth showing once there are a few sections to jump between -->
+            <nav v-if="(toc?.links?.length ?? 0) >= 3" class="mt-10 rounded-2xl border-3 border-line bg-paper p-5 shadow-comic-sm sm:p-6" aria-labelledby="toc-title">
+              <p id="toc-title" class="comic-caption -rotate-2 bg-sky">In this issue</p>
+              <ol class="mt-4 space-y-1.5">
+                <li v-for="(link, index) in (toc!.links as TocLink[])" :key="link.id">
+                  <a :href="`#${link.id}`" class="group/toc flex gap-3 rounded-lg px-2 py-1 font-semibold text-ink transition hover:bg-lemon">
+                    <span class="w-6 shrink-0 text-right font-comic text-lg leading-6 tracking-wider text-lavender-deep">{{ index + 1 }}.</span>
+                    <span class="leading-6 group-hover/toc:underline decoration-2 underline-offset-2">{{ link.text }}</span>
+                  </a>
+                  <ol v-if="link.children?.length" class="ml-11 mt-1 space-y-1">
+                    <li v-for="child in link.children" :key="child.id">
+                      <a :href="`#${child.id}`" class="block rounded-lg px-2 py-0.5 text-sm text-ink-soft transition hover:bg-lemon hover:text-ink">{{ child.text }}</a>
+                    </li>
+                  </ol>
+                </li>
+              </ol>
+            </nav>
+
+            <div class="prose prose-comic mt-10 max-w-none lg:prose-lg">
+              <MDCRenderer v-if="body" :body="body" :data="data" />
+            </div>
+          </template>
+        </MDC>
 
         <nav v-if="post.tags.length" class="mt-10 flex flex-wrap gap-3 border-t-3 border-dashed border-line/30 pt-8" aria-label="Tags">
           <PillLink v-for="tag in post.tags" :key="tag.slug" :to="`/tag/${tag.slug}`">#{{ tag.name }}</PillLink>
