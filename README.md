@@ -64,6 +64,7 @@ On Vercel, `DATABASE_URL` (Neon) and `BLOB_READ_WRITE_TOKEN` (Blob) are added au
 4. Add the environment variables from the table above, with `NUXT_SITE_URL` set to the live address and a new `NUXT_APP_SECRET`.
 5. Redeploy. Database migrations run during the build, so the tables are created on the first deploy that can reach the database.
 6. Sign in at `/login` and add the categories under **Admin → Categories** (the seed task only runs in development).
+7. In the project's **Analytics** tab, enable **Web Analytics**. It only counts visitors who switch on Statistics in the cookie settings (`app/plugins/analytics.client.ts`).
 
 ## SEO
 

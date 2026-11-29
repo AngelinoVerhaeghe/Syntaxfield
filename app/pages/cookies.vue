@@ -11,7 +11,7 @@ usePageSeo({
 const { openSettings } = useCookieConsent()
 
 // Update this date, and the tables below, whenever what the site stores changes
-const updatedOn = '28 November 2026'
+const updatedOn = '29 November 2026'
 
 // Everything the site stores in your browser. Keep this in sync with the
 // categories and services in useCookieConsent.ts.
@@ -113,8 +113,13 @@ const optional = cookieCategories.filter(category => !category.required)
 
         <h2>What we only use with your permission</h2>
         <p>
-          Right now, nothing. Syntaxfield runs no statistics, advertising or tracking tools. The settings exist so that if we ever add one,
-          it stays switched off until you say yes. Before that happens we'll list it here and ask you again.
+          Only statistics, and only if you switch them on. Everything here stays off until you say yes, and we ask again whenever we add something.
+        </p>
+        <p>
+          With <strong>Statistics</strong> on, <strong>Vercel Web Analytics</strong> counts which pages are visited, where visitors come from,
+          and which devices and countries they use. It sets <strong>no cookies</strong> and stores nothing in your browser, but it does read
+          those details from it, which is why it waits for your permission. We remove search terms and anything after a <code>#</code> or
+          <code>?</code> from the address before it's sent. The <NuxtLink to="/privacy">privacy policy</NuxtLink> explains what is kept and for how long.
         </p>
         <ul>
           <li v-for="category in optional" :key="category.id">
@@ -133,7 +138,7 @@ const optional = cookieCategories.filter(category => !category.required)
         <p>
           You can change or withdraw your choice at any time with <strong>Cookie settings</strong> at the bottom of every page, or with the
           button at the top of this page. Saying no is as easy as saying yes, and the site works the same either way.
-          If you withdraw permission, we remove the cookies that category set and reload the page.
+          If you withdraw permission, we remove any cookies that category set and reload the page, which stops its scripts.
           Your choice is kept for 6 months; after that, or when this policy changes, we ask again.
         </p>
         <p>
