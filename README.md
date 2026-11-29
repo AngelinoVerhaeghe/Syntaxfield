@@ -42,6 +42,7 @@ npm run dev
 - The local database (PGlite) and uploaded files live in `.data/` (not committed).
 - Add the starter categories: with the dev server running, `curl -X POST http://localhost:3000/_nitro/tasks/seed`
 - After changing the schema: run `npx nuxt db generate` and commit `server/db/migrations`.
+- Before opening a pull request: `npm run typecheck` and `npm run build`. CI (`.github/workflows/ci.yml`) runs both on every pull request to `main`, and fails if a schema change has no migration.
 
 ## Environment variables
 
