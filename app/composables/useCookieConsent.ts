@@ -36,7 +36,8 @@ export interface StoredConsent {
   categories: Record<OptionalCategory, boolean>
 }
 
-export const CONSENT_VERSION = 1
+// 2: Vercel Web Analytics added under Statistics
+export const CONSENT_VERSION = 2
 export const CONSENT_COOKIE = 'syntaxfield-consent'
 // Ask again after six months, so a choice never silently lasts forever
 export const CONSENT_MAX_AGE = 60 * 60 * 24 * 182
@@ -54,7 +55,8 @@ export const cookieCategories: CookieCategory[] = [
     name: 'Statistics',
     description: 'Counts visits and which posts get read, so we know what to draw next.',
     required: false,
-    services: []
+    // Sets no cookies, so there's nothing to delete when consent is withdrawn
+    services: [{ name: 'Vercel Web Analytics', cookies: [] }]
   },
   {
     id: 'marketing',

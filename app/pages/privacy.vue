@@ -10,7 +10,7 @@ const { openSettings } = useCookieConsent()
 const { details, draft } = useLegalDetails()
 
 // Update this date whenever the policy changes
-const updatedOn = '28 November 2026'
+const updatedOn = '29 November 2026'
 
 // Everything the site does with personal data (GDPR article 13). Keep this in sync
 // with the code: a new form, tool or provider needs a card here.
@@ -34,12 +34,22 @@ const purposes = [
     kept: 'Not applicable.'
   },
   {
+    title: 'Visit statistics',
+    icon: 'i-lucide-chart-column',
+    color: 'bg-mint',
+    what: 'Only if you switch on Statistics: the page you visit, the site you came from, your country, region and city, browser, operating system and device type. Search terms and anything after # or ? are removed first. No cookies, and your IP address is not stored: a visit is recognised by a code made from your request, and visit sessions are thrown away after 24 hours.',
+    why: 'To see which posts get read and where readers come from, so we know what to write next.',
+    basis: 'Your consent (article 6(1)(a)), which you can withdraw at any time in the cookie settings.',
+    kept: 'As anonymous counts in our hosting provider\'s analytics (Vercel Web Analytics). We can see them for 1 month on our current plan; Vercel may keep them longer.',
+    link: { to: '/cookies', text: 'Change your cookie settings' }
+  },
+  {
     title: 'Cookies and local storage',
     icon: 'i-lucide-cookie',
     color: 'bg-lemon',
     what: 'Your cookie choice and your hero or villain mode, kept in your own browser.',
     why: 'To make the site work the way you set it up.',
-    basis: 'Strictly necessary storage needs no permission. Anything optional needs your consent (article 6(1)(a)); we use nothing optional right now.',
+    basis: 'Strictly necessary storage needs no permission. Anything optional, like the visit statistics, needs your consent (article 6(1)(a)).',
     kept: 'Listed per item in the cookie policy.',
     link: { to: '/cookies', text: 'Read the cookie policy' }
   },
@@ -64,7 +74,7 @@ const purposes = [
 ]
 
 const recipients = [
-  { name: 'Hosting', who: details.hosting, what: 'Runs the site, the database connection and the image storage, so it handles every request.' },
+  { name: 'Hosting', who: details.hosting, what: 'Runs the site, the database connection and the image storage, so it handles every request. With your consent, it also counts visits (Vercel Web Analytics).' },
   { name: 'Database', who: 'Neon Inc. (via Vercel)', what: 'Stores the posts and categories. It holds no visitor data.' },
   { name: 'Editor login', who: 'GitHub Inc., USA', what: 'Confirms who the editor is when they sign in. Visitors are never sent there.' }
 ]
@@ -118,7 +128,8 @@ const rights = [
 
         <h2>The short version</h2>
         <ul>
-          <li>No analytics, advertising or tracking tools, and no profiling.</li>
+          <li>No advertising, no tracking across other sites, and no profiling.</li>
+          <li>Visit statistics only if you switch them on, and without cookies.</li>
           <li>Visitors don't need an account, and we never ask for your name or email address.</li>
           <li>We never sell or rent out personal data.</li>
           <li>No decisions about you are made automatically.</li>
