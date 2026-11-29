@@ -7,6 +7,7 @@ export default defineNuxtConfig({
     // Already used by Nuxt UI; listed so nuxt-og-image can use the same fonts
     '@nuxt/fonts',
     '@nuxthub/core',
+    '@nuxt/image',
     'nuxt-auth-utils',
     '@nuxtjs/mdc',
     '@nuxtjs/sitemap',
@@ -78,6 +79,33 @@ export default defineNuxtConfig({
     defaults: {
       width: 1200,
       height: 630
+    }
+  },
+
+  // Covers are resized by Vercel's image optimization (WebP/AVIF). In development the
+  // original file is used as is. Vercel only makes the widths listed in `screens`, so
+  // besides the breakpoints (xs-lg) it lists the widths the cover slots really use, at 1x
+  // and 2x. Nothing above 1200: covers are 1200x630, so a wider copy would only cost a
+  // transformation (Hobby includes 5,000 a month; each new width and format of a cover is
+  // one, cached up to 31 days).
+  image: {
+    provider: 'vercel',
+    quality: 75,
+    screens: {
+      'xs': 320,
+      'sm': 640,
+      'md': 768,
+      'lg': 1024,
+      'card': 400,
+      'featured': 520,
+      'cover': 680,
+      'card2x': 800,
+      'featured2x': 1040,
+      'full': 1200,
+      // Nuxt Image's own defaults (1280, 1536) are merged in and can only be overridden;
+      // neither is used as a breakpoint here
+      'xl': 1200,
+      '2xl': 1200
     }
   },
 

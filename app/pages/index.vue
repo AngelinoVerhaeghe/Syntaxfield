@@ -115,7 +115,7 @@ usePageSeo({
 
         <!-- The whole cover, framed like a panel: above the text on phones, beside it from md up -->
         <NuxtLink v-if="featured.coverImage" :to="`/posts/${featured.slug}`" tabindex="-1" aria-hidden="true" class="order-first block p-6 pb-0 sm:p-8 sm:pb-0 md:order-last md:self-center md:pb-8 md:pl-0 lg:py-12 lg:pr-12">
-          <img :src="featured.coverImage" alt="" class="aspect-[40/21] w-full rounded-xl border-3 border-line object-cover shadow-comic-sm transition duration-500 group-hover:-rotate-1">
+          <CoverImage :src="featured.coverImage" sizes="xs:100vw md:50vw lg:520px" class="aspect-[40/21] w-full rounded-xl border-3 border-line object-cover shadow-comic-sm transition duration-500 group-hover:-rotate-1" />
         </NuxtLink>
         <NuxtLink v-else :to="`/posts/${featured.slug}`" tabindex="-1" aria-hidden="true" class="relative hidden overflow-hidden rounded-r-[1rem] border-l-3 border-line md:block">
           <div class="comic-rays h-full w-full bg-sky [--ray:var(--panel)]" />

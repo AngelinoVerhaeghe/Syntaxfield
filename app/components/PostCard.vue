@@ -26,7 +26,7 @@ const excerpt = computed(() => {
   <article class="group comic-panel relative flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:-rotate-1 hover:shadow-comic-lg">
     <!-- Covers are drawn at 1200x630 with text in them, so they're shown whole and nothing sits on top -->
     <NuxtLink :to="`/posts/${post.slug}`" class="block overflow-hidden border-b-3 border-line" tabindex="-1" aria-hidden="true">
-      <img v-if="post.coverImage" class="aspect-[40/21] w-full object-cover transition duration-500 group-hover:scale-105" :src="post.coverImage" alt="" loading="lazy" decoding="async">
+      <CoverImage v-if="post.coverImage" :src="post.coverImage" sizes="xs:100vw sm:50vw lg:400px" class="aspect-[40/21] w-full object-cover transition duration-500 group-hover:scale-105" />
       <div v-else class="comic-rays h-32 w-full bg-lavender [--ray:var(--panel)]" />
     </NuxtLink>
 
