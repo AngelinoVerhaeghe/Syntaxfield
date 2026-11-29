@@ -36,7 +36,10 @@ export default defineNuxtPlugin((nuxtApp) => {
         entry.target.classList.add('is-revealed')
         observer!.unobserve(entry.target)
       }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 })
+    // Reveal once the element's top is 12% above the bottom of the screen. Not a share
+    // of the element itself: a long post can be taller than the screen many times over,
+    // so a share of it might never be in view and the post would stay invisible.
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0 })
 
     observer.observe(el)
   }

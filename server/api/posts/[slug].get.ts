@@ -15,6 +15,7 @@ export default defineEventHandler(async (event) => {
     seoTitle: schema.posts.seoTitle,
     seoDescription: schema.posts.seoDescription,
     publishedAt: schema.posts.publishedAt,
+    readingMinutes,
     updatedAt: schema.posts.updatedAt,
     categoryId: schema.posts.categoryId,
     category: schema.categories.name,
@@ -53,6 +54,7 @@ function getRelatedPosts(postId: number, categoryId: number | null) {
     excerpt: schema.posts.excerpt,
     coverImage: schema.posts.coverImage,
     publishedAt: schema.posts.publishedAt,
+    readingMinutes,
     category: schema.categories.name,
     categorySlug: schema.categories.slug
   })

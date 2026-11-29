@@ -99,7 +99,7 @@ usePageSeo({
             <NuxtLink v-if="featured.categorySlug" :to="`/category/${featured.categorySlug}`" class="comic-caption bg-mint shadow-none transition hover:-rotate-2">
               {{ featured.category }}
             </NuxtLink>
-            <span class="text-xs font-semibold uppercase tracking-widest text-ink-soft">{{ formatDate(featured.publishedAt) }}</span>
+            <span class="text-xs font-semibold uppercase tracking-widest text-ink-soft">{{ formatDate(featured.publishedAt) }} · {{ featured.readingMinutes }} min read</span>
           </div>
           <h3 class="comic-title mt-5 text-4xl text-ink sm:text-5xl">
             <NuxtLink :to="`/posts/${featured.slug}`" class="transition hover:text-lavender-deep">{{ featured.title }}</NuxtLink>
