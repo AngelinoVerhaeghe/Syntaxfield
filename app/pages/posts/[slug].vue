@@ -73,7 +73,7 @@ useSchemaOrg([
         <h1 class="comic-title mt-3 text-5xl text-ink sm:text-6xl">{{ post.title }}</h1>
         <p v-if="post.excerpt" class="mt-5 text-lg text-ink-soft">{{ post.excerpt }}</p>
 
-        <img v-if="post.coverImage" :src="post.coverImage" :alt="post.coverAlt ?? ''" class="mt-8 aspect-[40/21] w-full rounded-2xl border-3 border-line object-cover shadow-comic">
+        <CoverImage v-if="post.coverImage" :src="post.coverImage" :alt="post.coverAlt ?? ''" sizes="xs:100vw md:680px" priority class="mt-8 aspect-[40/21] w-full rounded-2xl border-3 border-line object-cover shadow-comic" />
 
         <MDC :value="post.content" :partial="false" :parser-options="markdownOptions">
           <template #default="{ body, data, toc }">
