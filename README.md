@@ -68,7 +68,7 @@ On Vercel, `DATABASE_URL` (Neon) and `BLOB_READ_WRITE_TOKEN` (Blob) are added au
 
 - Every public page sets its title, description, canonical link, Open Graph and X/Twitter tags through `usePageSeo()` (`app/composables/usePageSeo.ts`).
 - Social preview images are generated per page and post from `app/components/OgImage/Comic.takumi.vue` (nuxt-og-image with Takumi).
-- `/sitemap.xml` lists the static pages plus published posts and categories (`server/api/__sitemap__/urls.ts`); `/robots.txt` keeps crawlers out of `/admin` and `/auth`, and links the sitemap.
+- `/sitemap.xml` lists the static pages plus published posts, categories and tags (`server/api/__sitemap__/urls.ts`); `/robots.txt` keeps crawlers out of `/admin` and `/auth`, and links the sitemap.
 - Posts carry `BlogPosting` and breadcrumb structured data (nuxt-schema-org).
 - `/rss.xml` is an RSS 2.0 feed of the 20 newest posts.
 - In the editor, each post has an optional search title, search description and cover alt text, with a live search preview.

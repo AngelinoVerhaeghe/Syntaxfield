@@ -124,6 +124,7 @@ export default defineNuxtConfig({
     '/cookies': { isr: 3600 },
     '/posts/**': { isr: 300 },
     '/category/**': { isr: 300 },
+    '/tag/**': { isr: 300 },
     '/rss.xml': { isr: 600 },
     '/admin/**': { ssr: false },
     // Crawlable, but kept out of search results and the sitemap
