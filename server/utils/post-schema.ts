@@ -10,7 +10,8 @@ export const postInput = z.object({
   seoTitle: z.string().max(70).optional().nullable(),
   seoDescription: z.string().max(200).optional().nullable(),
   status: z.enum(['draft', 'published']).default('draft'),
-  categoryId: z.number().int().optional().nullable()
+  categoryId: z.number().int().optional().nullable(),
+  tags: z.array(z.string().trim().min(1).max(60)).max(10).default([])
 })
 
 export const categoryInput = z.object({

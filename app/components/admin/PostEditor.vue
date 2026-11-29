@@ -3,6 +3,7 @@ const props = defineProps<{ initial?: any, saving?: boolean }>()
 const emit = defineEmits<{ save: [data: any] }>()
 
 const { data: categories } = await useFetch('/api/admin/categories')
+const { data: existingTags } = await useFetch('/api/admin/tags')
 
 const form = reactive({
   title: props.initial?.title ?? '',
@@ -14,8 +15,19 @@ const form = reactive({
   seoTitle: props.initial?.seoTitle ?? '',
   seoDescription: props.initial?.seoDescription ?? '',
   categoryId: props.initial?.categoryId ?? null,
+  tags: [...(props.initial?.tags ?? [])] as string[],
   status: props.initial?.status ?? 'draft'
 })
+
+// Existing tags to pick from, plus any typed in during this edit
+const tagOptions = computed(() => [...new Set([...(existingTags.value?.map(tag => tag.name) ?? []), ...form.tags])])
+
+function addTag(name: string) {
+  const tag = name.trim()
+  if (!tag || form.tags.some(t => t.toLowerCase() === tag.toLowerCase())) return
+  // "Vue" and "vue" end up as the same tag on save, so reuse the spelling that exists
+  form.tags.push(tagOptions.value.find(option => option.toLowerCase() === tag.toLowerCase()) ?? tag)
+}
 
 const tab = ref<'write' | 'preview'>('write')
 const uploading = ref(false)
@@ -156,6 +168,17 @@ function counterClass(length: number, ideal: number, max: number) {
           </UFormField>
           <UFormField label="Category">
             <USelect v-model="form.categoryId" :items="categories?.map(c => ({ label: c.name, value: c.id })) ?? []" placeholder="Choose a category" class="w-full" />
+          </UFormField>
+          <UFormField label="Tags" help="Up to 10. Pick one or type a new one and press Enter. Related posts are matched on these.">
+            <UInputMenu
+              v-model="form.tags"
+              :items="tagOptions"
+              multiple
+              create-item
+              placeholder="Add tags"
+              class="w-full"
+              @create="addTag"
+            />
           </UFormField>
         </div>
       </AdminPanel>
