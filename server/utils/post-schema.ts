@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { cleanTagName } from './tag-name'
 
 export const postInput = z.object({
   title: z.string().min(3).max(255),
@@ -11,11 +12,15 @@ export const postInput = z.object({
   seoDescription: z.string().max(200).optional().nullable(),
   status: z.enum(['draft', 'published']).default('draft'),
   categoryId: z.number().int().optional().nullable(),
-  tags: z.array(z.string().trim().min(1).max(60)).max(10).default([])
+  tagIds: z.array(z.number().int().positive()).max(10).default([])
 })
 
 export const categoryInput = z.object({
   name: z.string().min(2).max(100),
   slug: z.string().optional(),
   description: z.string().optional().nullable()
+})
+
+export const tagInput = z.object({
+  name: z.string().transform(cleanTagName).pipe(z.string().min(1).max(60))
 })
