@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm'
 
 export default defineEventHandler(async (event) => {
   const id = Number(getRouterParam(event, 'id'))
-  const { tags, ...body } = await readValidatedBody(event, postInput.parse)
+  const { tagIds, ...body } = await readValidatedBody(event, postInput.parse)
 
   const existing = await db.query.posts.findFirst({ where: eq(schema.posts.id, id) })
   if (!existing) throw createError({ statusCode: 404 })
@@ -16,7 +16,7 @@ export default defineEventHandler(async (event) => {
       updatedAt: new Date()
     }).where(eq(schema.posts.id, id)).returning()
 
-    await setPostTags(tx, id, tags)
-    return { ...post!, tags: (await getPostTags(id, tx)).map(tag => tag.name) }
+    await setPostTags(tx, id, tagIds)
+    return { ...post!, tagIds: await getPostTagIds(id, tx) }
   })
 })
