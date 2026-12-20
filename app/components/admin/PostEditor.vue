@@ -64,11 +64,7 @@ function submit() {
 
 // Live preview of how the post shows up in search results
 const site = useSiteConfig()
-const previewSlug = computed(() => (form.slug || form.title)
-  .toLowerCase()
-  .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-  .replace(/[^a-z0-9]+/g, '-')
-  .replace(/(^-|-$)/g, '') || 'your-post')
+const previewSlug = computed(() => slugify(form.slug || form.title) || 'your-post')
 const previewUrl = computed(() => `${site.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} › posts › ${previewSlug.value}`)
 const previewTitle = computed(() => `${form.seoTitle || form.title || 'Your post title'} · Syntaxfield`)
 const previewDescription = computed(() => form.seoDescription || form.excerpt || 'Add an excerpt or a search description to control this text.')

@@ -1,10 +1,8 @@
 import { db, schema } from 'hub:db'
 
 export default defineEventHandler(async (event) => {
-  const { name } = await readValidatedBody(event, tagInput.parse)
-
-  const slug = slugify(name)
-  if (!slug) throw createError({ statusCode: 400, message: 'Use at least one letter or number in the tag name.' })
+  const { name, slug: customSlug } = await readValidatedBody(event, tagInput.parse)
+  const slug = taxonomySlug(name, customSlug)
 
   // "Vue" and "vue" share a slug, so they're the same tag
   const [tag] = await db.insert(schema.tags).values({ name, slug })
