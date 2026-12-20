@@ -16,11 +16,12 @@ export const postInput = z.object({
 })
 
 export const categoryInput = z.object({
-  name: z.string().min(2).max(100),
-  slug: z.string().optional(),
-  description: z.string().optional().nullable()
+  name: z.string().trim().min(2).max(100),
+  slug: z.string().max(120).optional(),
+  description: z.string().trim().optional().nullable()
 })
 
 export const tagInput = z.object({
-  name: z.string().transform(cleanTagName).pipe(z.string().min(1).max(60))
+  name: z.string().transform(cleanTagName).pipe(z.string().min(1).max(60)),
+  slug: z.string().max(80).optional()
 })
