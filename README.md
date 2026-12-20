@@ -26,6 +26,9 @@ The posts in these screenshots are sample content.
 | ![Admin dashboard in light mode](docs/screenshots/dashboard-light.png) | ![Admin dashboard in dark mode](docs/screenshots/dashboard-dark.png) |
 | ![Admin posts list in light mode](docs/screenshots/posts-light.png) | ![Admin posts list in dark mode](docs/screenshots/posts-dark.png) |
 | ![Post editor in light mode](docs/screenshots/post-edit-light.png) | ![Post editor in dark mode](docs/screenshots/post-edit-dark.png) |
+| ![Categories overview in light mode](docs/screenshots/categories-light.png) | ![Categories overview in dark mode](docs/screenshots/categories-dark.png) |
+| ![Category edit page in light mode](docs/screenshots/category-edit-light.png) | ![Category edit page in dark mode](docs/screenshots/category-edit-dark.png) |
+| ![Tags overview in light mode](docs/screenshots/tags-light.png) | ![Tags overview in dark mode](docs/screenshots/tags-dark.png) |
 
 | Sign in | Social preview image |
 |---|---|
