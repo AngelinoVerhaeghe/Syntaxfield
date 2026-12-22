@@ -426,6 +426,7 @@
   border: 3px solid var(--line);
   border-radius: 1rem;
   box-shadow: 4px 4px 0 0 var(--pop);
+  tab-size: 4;
 }
 
 .prose-comic :where(:not(pre) > code):not(:where(.not-prose, .not-prose *)) {
