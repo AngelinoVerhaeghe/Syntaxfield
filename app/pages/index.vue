@@ -5,6 +5,41 @@ const { data: categories } = await useFetch('/api/categories', { key: 'categorie
 const featured = computed(() => posts.value?.[0])
 const latestPosts = computed(() => posts.value?.slice(1, 4) ?? [])
 
+// Artwork for posts without a cover, by topic
+const topicIcons: Record<string, string> = {
+  'languages': 'i-lucide-code-xml',
+  'opinions': 'i-lucide-megaphone',
+  'snippets': 'i-lucide-scissors',
+  'tools': 'i-lucide-wrench',
+  'trends': 'i-lucide-trending-up',
+  'ui': 'i-lucide-palette',
+  'ux': 'i-lucide-mouse-pointer-click',
+  'programming-languages': 'i-lucide-code-xml',
+  'frameworks': 'i-lucide-blocks',
+  'devops': 'i-lucide-server-cog'
+}
+
+// The hero shows the five newest posts, or a welcome while there are none
+const slides = computed(() => {
+  if (!posts.value?.length) {
+    return [{ key: 'welcome', title: 'Welcome to Syntaxfield', text: 'Tools, trends and tales from the code field. The first issue is still at the printer!', to: '/blog', cta: 'Visit the blog', icon: 'i-lucide-zap' }]
+  }
+
+  return posts.value.slice(0, 5).map(post => ({
+    key: post.id,
+    title: post.title,
+    text: post.excerpt,
+    to: `/posts/${post.slug}`,
+    cta: 'Read the full issue',
+    icon: topicIcons[post.categorySlug ?? ''] ?? 'i-lucide-zap',
+    coverImage: post.coverImage,
+    category: post.category,
+    categorySlug: post.categorySlug,
+    publishedAt: post.publishedAt,
+    readingMinutes: post.readingMinutes
+  }))
+})
+
 // Cards slide in from alternating sides
 const directions = ['left', 'up', 'right'] as const
 
@@ -17,38 +52,8 @@ usePageSeo({
 
 <template>
   <div>
-    <!-- Splash panel -->
-    <section class="comic-panel comic-rays relative overflow-hidden bg-lavender px-6 pb-16 pt-24 text-center [--ray:var(--rose)] sm:px-10 sm:py-24 lg:py-28 lg:shadow-comic-lg">
-      <div class="halftone pointer-events-none absolute inset-0" aria-hidden="true" />
-
-      <ComicBurst v-reveal="{ from: 'pop', delay: 500 }" text="Pow!" class="absolute left-3 top-4 w-20 text-sm sm:left-8 sm:top-8 sm:w-28 sm:text-base lg:w-32 lg:text-lg" />
-      <ComicBurst v-reveal="{ from: 'pop', delay: 700 }" text="Bam!" color="var(--mint)" :spikes="12" class="absolute -bottom-2 right-2 w-20 text-sm sm:bottom-6 sm:right-8 sm:w-28 sm:text-base lg:w-32 lg:text-lg" />
-
-      <div class="relative">
-        <p v-reveal="'down'" class="comic-caption -rotate-2 bg-lemon px-4 py-1 tracking-widest sm:text-xl">
-          Issue #01 · The Syntaxfield journal
-        </p>
-
-        <h1 v-reveal="{ from: 'down', delay: 150 }" class="mt-8">
-          <span class="block font-comic text-3xl tracking-widest text-ink-soft sm:text-4xl">Welcome to</span>
-          <span class="comic-title block text-7xl text-ink sm:text-8xl lg:text-9xl">Syntaxfield</span>
-        </h1>
-
-        <!-- Speech bubble -->
-        <div v-reveal="{ from: 'left', delay: 300 }" class="relative mx-auto mt-10 max-w-lg rounded-[2rem] border-3 border-line bg-panel px-6 py-4 shadow-comic-sm">
-          <p class="text-balance text-lg font-semibold sm:text-xl">Tools, trends and tales from the code field.</p>
-          <p class="mt-1 text-balance text-sm text-ink-soft">
-            <span class="dark:hidden">Heroes ship code. These are their stories.</span>
-            <span class="hidden dark:inline">Villains read the docs too. These are their secrets.</span>
-          </p>
-          <span class="absolute -bottom-4 left-1/2 h-7 w-7 -translate-x-1/2 rotate-45 border-b-3 border-r-3 border-line bg-panel" aria-hidden="true" />
-        </div>
-
-        <div v-reveal="{ from: 'up', delay: 450 }" class="mt-12">
-          <ComicButton text="Read the blog" to="/blog" />
-        </div>
-      </div>
-    </section>
+    <!-- Splash panel: a slide per post -->
+    <PostSlider :slides="slides" />
 
     <!-- Welcome word -->
     <section class="mt-20 lg:mt-28">
