@@ -40,9 +40,7 @@ const noHits = computed(() => !!query.value && status.value !== 'pending' && !re
 // Something to browse before the first search, and after one that finds nothing
 const browsing = computed(() => !query.value || noHits.value)
 const latestPosts = computed(() => posts.value?.slice(0, 3) ?? [])
-const topics = computed(() => (categories.value ?? [])
-  .map(cat => ({ ...cat, posts: posts.value?.filter(post => post.categorySlug === cat.slug).length ?? 0 }))
-  .filter(cat => cat.posts))
+const topics = computed(() => categories.value?.filter(cat => cat.posts) ?? [])
 
 const field = ref<HTMLInputElement | null>(null)
 onMounted(() => {

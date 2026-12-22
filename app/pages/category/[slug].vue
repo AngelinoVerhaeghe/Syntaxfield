@@ -3,6 +3,7 @@ const route = useRoute()
 const slug = computed(() => route.params.slug as string)
 
 const { data: categories } = await useFetch('/api/categories', { key: 'categories' })
+const topics = useTopicPick(categories, slug)
 const { data: posts } = await useFetch('/api/posts', { query: { category: slug } })
 
 const category = computed(() => categories.value?.find(c => c.slug === slug.value))
@@ -47,7 +48,7 @@ const directions = ['left', 'up', 'right'] as const
 
     <nav v-reveal="{ from: 'up', delay: 100 }" class="mt-10 flex flex-wrap gap-3" aria-label="Topics">
       <PillLink to="/blog">All</PillLink>
-      <PillLink v-for="cat in categories" :key="cat.id" :to="`/category/${cat.slug}`" :active="cat.slug === slug">{{ cat.name }}</PillLink>
+      <PillLink v-for="cat in topics" :key="cat.id" :to="`/category/${cat.slug}`" :active="cat.slug === slug">{{ cat.name }}</PillLink>
     </nav>
 
     <section class="mt-12">

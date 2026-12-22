@@ -18,6 +18,7 @@ useSchemaOrg([
 
 const { data: posts } = await useFetch('/api/posts', { key: 'posts' })
 const { data: categories } = await useFetch('/api/categories', { key: 'categories' })
+const topics = useTopicPick(categories)
 
 const directions = ['left', 'up', 'right'] as const
 </script>
@@ -38,9 +39,9 @@ const directions = ['left', 'up', 'right'] as const
       </div>
     </section>
 
-    <nav v-if="categories?.length" v-reveal="{ from: 'up', delay: 100 }" class="mt-10 flex flex-wrap gap-3" aria-label="Topics">
+    <nav v-if="topics.length" v-reveal="{ from: 'up', delay: 100 }" class="mt-10 flex flex-wrap gap-3" aria-label="Topics">
       <PillLink to="/blog" active>All</PillLink>
-      <PillLink v-for="cat in categories" :key="cat.id" :to="`/category/${cat.slug}`">{{ cat.name }}</PillLink>
+      <PillLink v-for="cat in topics" :key="cat.id" :to="`/category/${cat.slug}`">{{ cat.name }}</PillLink>
     </nav>
 
     <section class="mt-12">

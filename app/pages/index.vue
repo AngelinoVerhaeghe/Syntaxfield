@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { data: posts } = await useFetch('/api/posts', { key: 'posts' })
 const { data: categories } = await useFetch('/api/categories', { key: 'categories' })
+const topics = useTopicPick(categories)
 
 const featured = computed(() => posts.value?.[0])
 const latestPosts = computed(() => posts.value?.slice(1, 4) ?? [])
@@ -75,10 +76,10 @@ usePageSeo({
           </p>
         </div>
 
-        <div v-if="categories?.length" class="mt-8 border-t-3 border-dashed border-line/30 pt-6">
+        <div v-if="topics.length" class="mt-8 border-t-3 border-dashed border-line/30 pt-6">
           <p class="font-comic text-2xl tracking-wider text-ink">Pick a topic</p>
           <ul class="mt-3 flex flex-wrap gap-2">
-            <li v-for="(cat, index) in categories" :key="cat.id">
+            <li v-for="(cat, index) in topics" :key="cat.id">
               <NuxtLink
                 :to="`/category/${cat.slug}`"
                 :class="pastel(index)"
