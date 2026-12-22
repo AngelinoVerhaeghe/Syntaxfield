@@ -98,7 +98,6 @@ export default defineNuxtConfig({
       'lg': 1024,
       'card': 400,
       'featured': 520,
-      'cover': 680,
       'card2x': 800,
       'featured2x': 1040,
       'full': 1200,
