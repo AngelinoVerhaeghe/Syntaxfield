@@ -11,6 +11,12 @@ export const postInput = z.object({
   seoTitle: z.string().max(70).optional().nullable(),
   seoDescription: z.string().max(200).optional().nullable(),
   status: z.enum(['draft', 'published']).default('draft'),
+  // Not in the future: the post would be online already, with a date still to come. The few
+  // minutes allow for a computer whose clock runs ahead.
+  publishedAt: z.string().datetime().transform(value => new Date(value))
+    .refine(date => date.getTime() >= Date.UTC(1999, 11, 31), 'The post date is too far back')
+    .refine(date => date.getTime() <= Date.now() + 5 * 60_000, 'The post date can\'t be in the future')
+    .optional().nullable(),
   categoryId: z.number().int().optional().nullable(),
   tagIds: z.array(z.number().int().positive()).max(10).default([])
 })
