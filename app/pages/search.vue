@@ -28,10 +28,21 @@ watch(() => route.query.q, (q) => {
   if (value.trim() !== query.value) input.value = query.value = value.trim()
 })
 
-const { data: results, status } = await useFetch('/api/search', {
-  query: { q: query },
-  default: () => []
-})
+const [{ data: results, status }, { data: tags }, { data: posts }, { data: categories }] = await Promise.all([
+  useFetch('/api/search', { query: { q: query }, default: () => [] }),
+  useFetch('/api/tags', { key: 'tags' }),
+  useFetch('/api/posts', { key: 'posts' }),
+  useFetch('/api/categories', { key: 'categories' })
+])
+
+const noHits = computed(() => !!query.value && status.value !== 'pending' && !results.value.length)
+
+// Something to browse before the first search, and after one that finds nothing
+const browsing = computed(() => !query.value || noHits.value)
+const latestPosts = computed(() => posts.value?.slice(0, 3) ?? [])
+const topics = computed(() => (categories.value ?? [])
+  .map(cat => ({ ...cat, posts: posts.value?.filter(post => post.categorySlug === cat.slug).length ?? 0 }))
+  .filter(cat => cat.posts))
 
 const field = ref<HTMLInputElement | null>(null)
 onMounted(() => {
@@ -82,22 +93,70 @@ const directions = ['left', 'up', 'right'] as const
           </div>
         </form>
 
-        <p class="mt-4 min-h-6 text-ink-soft" aria-live="polite">{{ summary }}</p>
+        <!-- Real links, so they also work without JavaScript -->
+        <nav v-if="tags?.length" v-reveal="{ from: 'up', delay: 250 }" class="mt-6" aria-label="Suggested searches">
+          <p class="font-comic text-xl tracking-wider text-ink">Most used tags</p>
+          <ul class="mt-2 flex flex-wrap gap-2">
+            <li v-for="tag in tags" :key="tag.slug">
+              <PillLink :to="`/search?q=${encodeURIComponent(tag.name)}`" :active="tag.name.toLowerCase() === query.toLowerCase()">{{ tag.name }}</PillLink>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Always takes up a line (in the panel's padding), so the page doesn't jump while typing -->
+        <p class="-mb-6 mt-4 min-h-6 text-ink-soft" aria-live="polite">{{ summary }}</p>
       </div>
     </section>
 
-    <section class="mt-12">
+    <section v-if="query" class="mt-12">
       <div v-if="results.length" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
         <div v-for="(post, index) in results" :key="post.id" v-reveal="{ from: directions[index % 3], delay: (index % 3) * 120 }">
           <PostCard :post="post" :index="index" />
         </div>
       </div>
       <EmptyIssues
-        v-else-if="query && status !== 'pending'"
+        v-else-if="noHits"
         title="No hits!"
         burst="Hmm…"
-        text="Nothing matches that. Try fewer or shorter words, or browse the blog instead."
+        text="Nothing matches that. Try fewer or shorter words, or have a look around below."
       />
     </section>
+
+    <template v-if="browsing">
+      <section v-if="topics.length" class="mt-16 lg:mt-20">
+        <ComicHeading v-reveal="'left'" kicker="Just looking?">Browse by topic</ComicHeading>
+        <ul :class="{ 'lg:grid-cols-3': topics.length > 2 }" class="mt-8 grid gap-6 sm:grid-cols-2">
+          <li v-for="(topic, index) in topics" :key="topic.id" v-reveal="{ from: directions[index % 3], delay: (index % 3) * 120 }">
+            <NuxtLink
+              :to="`/category/${topic.slug}`"
+              :class="pastel(index)"
+              class="group comic-panel halftone flex h-full flex-col p-6 transition duration-300 hover:-translate-y-1 hover:-rotate-1 hover:shadow-comic-lg"
+            >
+              <span class="flex items-center justify-between gap-3">
+                <span class="min-w-0 break-words font-comic text-3xl leading-none tracking-wide text-ink">{{ topic.name }}</span>
+                <UIcon name="i-lucide-arrow-right" class="size-6 shrink-0 text-ink transition-transform group-hover:translate-x-1" />
+              </span>
+              <span class="mt-3 text-ink-soft">{{ topic.description || `Every issue about ${topic.name}.` }}</span>
+              <span class="mt-auto pt-4 text-xs font-semibold uppercase tracking-widest text-ink-soft">{{ topic.posts }} {{ topic.posts === 1 ? 'issue' : 'issues' }}</span>
+            </NuxtLink>
+          </li>
+        </ul>
+      </section>
+
+      <section v-if="latestPosts.length" class="mt-16 lg:mt-20">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <ComicHeading v-reveal="'left'" kicker="Fresh issues">Latest posts</ComicHeading>
+          <PillLink v-reveal="'right'" to="/blog" color="bg-peach" class="shadow-comic-sm">
+            View all
+            <UIcon name="i-lucide-arrow-right" class="transition-transform group-hover:translate-x-1" />
+          </PillLink>
+        </div>
+        <div class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div v-for="(post, index) in latestPosts" :key="post.id" v-reveal="{ from: directions[index % 3], delay: index * 120 }">
+            <PostCard :post="post" :index="index" />
+          </div>
+        </div>
+      </section>
+    </template>
   </div>
 </template>
