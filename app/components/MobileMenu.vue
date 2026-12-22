@@ -11,6 +11,7 @@ defineProps<{
 }>()
 
 const { data: categories } = await useFetch('/api/categories', { key: 'categories' })
+const topics = useTopicPick(categories)
 const { openSettings } = useCookieConsent()
 const year = new Date().getFullYear()
 
@@ -152,10 +153,10 @@ onBeforeUnmount(() => {
 
           <!-- Bottom: the footer bits worth having at hand -->
           <div class="mt-auto px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-8">
-            <div v-if="categories?.length" class="animate-slide-right [animation-delay:350ms]">
+            <div v-if="topics.length" class="animate-slide-right [animation-delay:350ms]">
               <h2 class="font-comic text-xl tracking-wider text-ink">Topics</h2>
               <ul class="mt-2 flex flex-wrap gap-2">
-                <li v-for="(cat, index) in categories" :key="cat.id">
+                <li v-for="(cat, index) in topics" :key="cat.id">
                   <NuxtLink
                     :to="`/category/${cat.slug}`"
                     :class="pastel(index)"

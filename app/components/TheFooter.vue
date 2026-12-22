@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { data: categories } = await useFetch('/api/categories', { key: 'categories' })
+const topics = useTopicPick(categories)
 
 const pages = [
   { name: 'Home', href: '/' },
@@ -48,10 +49,10 @@ const { openSettings } = useCookieConsent()
           </ul>
         </div>
 
-        <div v-reveal="{ from: 'right', delay: 200 }">
+        <div v-if="topics.length" v-reveal="{ from: 'right', delay: 200 }">
           <h2 class="font-comic text-2xl tracking-wider text-ink">Topics</h2>
           <ul class="mt-3 flex flex-wrap gap-2">
-            <li v-for="(cat, index) in categories" :key="cat.id">
+            <li v-for="(cat, index) in topics" :key="cat.id">
               <NuxtLink
                 :to="`/category/${cat.slug}`"
                 :class="pastel(index)"
