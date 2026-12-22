@@ -143,6 +143,11 @@ export default defineNuxtConfig({
     experimental: { tasks: true }
   },
 
+  // Cached pages (isr below) carry their own data. By default the data is a separate file
+  // with its own cache, and when only one of the two was refreshed after an edit, a card
+  // could show one post's title with another post's cover.
+  experimental: { payloadExtraction: 'client' },
+
   routeRules: {
     '/': { isr: 60 },
     '/blog': { isr: 60 },

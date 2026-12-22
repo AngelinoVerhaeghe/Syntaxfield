@@ -7,7 +7,11 @@ const { data: categories } = await useFetch('/api/admin/categories')
 
 const published = computed(() => posts.value?.filter(p => p.status === 'published').length ?? 0)
 const drafts = computed(() => posts.value?.filter(p => p.status === 'draft').length ?? 0)
-const recent = computed(() => posts.value?.slice(0, 5) ?? [])
+// By post date, like the blog itself. Drafts without one come first: they're still to do
+const recent = computed(() => {
+  const time = (date: string | null) => date ? new Date(date).getTime() : Infinity
+  return [...posts.value ?? []].sort((a, b) => time(b.publishedAt) - time(a.publishedAt) || 0).slice(0, 5)
+})
 const categoryName = (id: number | null) => categories.value?.find(c => c.id === id)?.name ?? '—'
 
 const stats = computed(() => [
@@ -52,7 +56,7 @@ const stats = computed(() => [
             <UBadge :color="post.status === 'published' ? 'success' : 'neutral'" variant="subtle">
               {{ post.status === 'published' ? 'Published' : 'Draft' }}
             </UBadge>
-            <span class="w-28 text-right text-sm text-ink-soft">{{ formatDate(post.updatedAt) }}</span>
+            <span class="w-28 text-right text-sm text-ink-soft">{{ formatDate(post.publishedAt) || 'No date yet' }}</span>
           </NuxtLink>
         </li>
         <li v-if="!recent.length" class="px-6 py-6 text-ink-soft">No posts yet. Time to write the first issue!</li>
