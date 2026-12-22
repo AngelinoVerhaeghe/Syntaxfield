@@ -4,7 +4,7 @@ A developer blog built with Nuxt 4, Nuxt UI (Tailwind CSS v4), NuxtHub (Drizzle 
 
 ## Screenshots
 
-The posts in these screenshots are sample content.
+The homepage shows published posts; the posts in the other screenshots are sample content.
 
 ### Site
 

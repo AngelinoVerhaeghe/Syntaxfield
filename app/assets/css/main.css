@@ -291,6 +291,15 @@
   from { opacity: 0; transform: scale(0.8) rotate(-4deg); }
 }
 
+@keyframes comic-fill {
+  from { transform: scaleX(0); }
+}
+
+/* Fills the current slide's progress bar; PostSlider moves on when it's full */
+@utility animate-slide-timer {
+  animation: comic-fill 7s linear both;
+}
+
 @utility animate-slide-left {
   animation: comic-slide-left 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -365,7 +374,8 @@
   .animate-slide-right,
   .animate-slide-up,
   .animate-slide-down,
-  .animate-pop {
+  .animate-pop,
+  .animate-slide-timer {
     animation: none;
   }
 }
