@@ -117,7 +117,7 @@ export default defineNuxtConfig({
   mdc: {
     highlight: {
       theme: 'nord',
-      langs: ['ts', 'js', 'vue', 'php', 'bash', 'json', 'css', 'html', 'sql', 'yaml']
+      langs: ['ts', 'js', 'vue', 'php', 'go', 'rust', 'bash', 'json', 'css', 'html', 'sql', 'yaml', 'toml']
     }
   },
 
