@@ -32,6 +32,7 @@ const columns: TableColumn<Post>[] = [
   {
     accessorKey: 'title',
     header: 'Title',
+    meta: { class: { td: 'min-w-56 whitespace-normal' } },
     cell: ({ row }) => h(NuxtLink, { to: `/admin/posts/${row.original.id}`, class: 'font-semibold hover:text-lavender-deep' }, () => row.original.title)
   },
   {
@@ -55,8 +56,13 @@ const columns: TableColumn<Post>[] = [
     }, () => row.original.status === 'published' ? 'Published' : 'Draft')
   },
   {
+    accessorKey: 'publishedAt',
+    header: 'Post date',
+    cell: ({ row }) => formatDate(row.original.publishedAt) || h('span', { class: 'text-ink-soft' }, '—')
+  },
+  {
     accessorKey: 'updatedAt',
-    header: 'Updated',
+    header: 'Last edited',
     cell: ({ row }) => formatDate(row.original.updatedAt)
   },
   {
