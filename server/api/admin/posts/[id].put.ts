@@ -8,11 +8,15 @@ export default defineEventHandler(async (event) => {
   const existing = await db.query.posts.findFirst({ where: eq(schema.posts.id, id) })
   if (!existing) throw createError({ statusCode: 404 })
 
+  // The chosen date, or else the day of publishing. A draft keeps its date for later.
+  const published = existing.status === 'published' ? existing.publishedAt : null
+  const publishedAt = body.publishedAt ?? (body.status === 'published' ? (published ?? new Date()) : null)
+
   return db.transaction(async (tx) => {
     const [post] = await tx.update(schema.posts).set({
       ...body,
       slug: body.slug ? slugify(body.slug) : existing.slug,
-      publishedAt: body.status === 'published' ? (existing.publishedAt ?? new Date()) : null,
+      publishedAt,
       updatedAt: new Date()
     }).where(eq(schema.posts.id, id)).returning()
 

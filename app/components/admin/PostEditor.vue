@@ -24,6 +24,32 @@ const form = reactive({
   status: props.initial?.status ?? 'draft'
 })
 
+// The post date, as the day in the date field. Only the day can be picked: the time stays
+// as it was, so posts from the same day keep their order.
+const toDay = (value: string | Date) => {
+  const date = new Date(value)
+  return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(part => String(part).padStart(2, '0')).join('-')
+}
+const savedDay = computed(() => props.initial?.publishedAt ? toDay(props.initial.publishedAt) : '')
+const day = ref(savedDay.value)
+const today = toDay(new Date())
+// After saving, show the date the post got
+watch(() => props.initial, () => day.value = savedDay.value)
+
+function publishedAt() {
+  if (!day.value) return null
+  const saved = props.initial?.publishedAt
+  if (saved && day.value === savedDay.value) return saved
+
+  const now = new Date()
+  const date = saved ? new Date(saved) : new Date(now)
+  const [year, month, dayOfMonth] = day.value.split('-').map(Number)
+  date.setFullYear(year!, month! - 1, dayOfMonth)
+  // Around midnight the server (UTC) can be on another day and would show the wrong date
+  if (date.toISOString().slice(0, 10) !== day.value) date.setHours(12)
+  return (date > now ? now : date).toISOString()
+}
+
 // Tags are created on the Tags page; here you pick from them
 const tagOptions = computed(() => existingTags.value?.map(tag => ({ label: `#${tag.name}`, value: tag.id })) ?? [])
 
@@ -54,6 +80,7 @@ async function uploadCover(e: Event) {
 function submit() {
   emit('save', {
     ...form,
+    publishedAt: publishedAt(),
     slug: form.slug || undefined,
     excerpt: form.excerpt || undefined,
     coverAlt: form.coverAlt || null,
@@ -159,6 +186,9 @@ function counterClass(length: number, ideal: number, max: number) {
         <div class="space-y-5">
           <UFormField label="Status">
             <USelect v-model="form.status" :items="[{ label: 'Draft', value: 'draft' }, { label: 'Published', value: 'published' }]" class="w-full" />
+          </UFormField>
+          <UFormField label="Post date" help="Shown on the post and used to sort the blog. Leave empty to use the day you publish.">
+            <UInput v-model="day" type="date" min="2000-01-01" :max="today" class="w-full dark:[color-scheme:dark]" />
           </UFormField>
           <UFormField label="Category">
             <USelect v-model="form.categoryId" :items="categories?.map(c => ({ label: c.name, value: c.id })) ?? []" placeholder="Choose a category" class="w-full" />

@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
     const [post] = await tx.insert(schema.posts).values({
       ...body,
       slug: body.slug ? slugify(body.slug) : slugify(body.title),
-      publishedAt: body.status === 'published' ? new Date() : null
+      publishedAt: body.publishedAt ?? (body.status === 'published' ? new Date() : null)
     }).returning()
 
     await setPostTags(tx, post!.id, tagIds)
