@@ -61,12 +61,9 @@ async function uploadCover(e: Event) {
   const input = e.target as HTMLInputElement
   const file = input.files?.[0]
   if (!file) return
-  const fd = new FormData()
-  fd.append('files', file)
   uploading.value = true
   try {
-    const res: any = await $fetch('/api/admin/upload', { method: 'POST', body: fd })
-    form.coverImage = `/images/${res.pathname}`
+    form.coverImage = await uploadImage(file, 'covers')
   }
   catch (err: any) {
     toast.add({ title: 'Upload failed', description: err?.data?.message ?? err.message, color: 'error' })
@@ -75,6 +72,87 @@ async function uploadCover(e: Event) {
     uploading.value = false
     input.value = ''
   }
+}
+
+// Images in the body: picked with the button, pasted, or dropped on the text field. Each one
+// gets a placeholder at the cursor that turns into the Markdown image once it's uploaded.
+const body = useTemplateRef<{ textareaRef: HTMLTextAreaElement | null }>('body')
+const imagePicker = useTemplateRef<HTMLInputElement>('imagePicker')
+const imagesUploading = ref(0)
+let imageCount = 0
+
+// Replaces part of the body and keeps the cursor where the author left it
+function editBody(start: number, end: number, text: string) {
+  const field = body.value?.textareaRef
+  const shift = (position: number) => position >= end ? position + text.length - (end - start) : Math.min(position, start)
+  const selection = field && [shift(field.selectionStart), shift(field.selectionEnd)] as const
+  form.content = form.content.slice(0, start) + text + form.content.slice(end)
+  if (selection) nextTick(() => field.setSelectionRange(...selection))
+}
+
+function replacePlaceholder(placeholder: string, text: string) {
+  const start = form.content.indexOf(placeholder)
+  // Gone when the author deleted it during the upload
+  if (start === -1) return
+  let end = start + placeholder.length
+  // Nothing in its place: take the blank line after it along
+  if (!text && form.content.startsWith('\n\n', end)) end += 2
+  editBody(start, end, text)
+}
+
+async function addImages(files: File[]) {
+  if (!files.length) return
+  const images = files.map(file => ({ file, placeholder: `*Uploading image ${++imageCount}…*` }))
+
+  // Every image is a paragraph of its own, so there are blank lines around it
+  const cursor = body.value?.textareaRef?.selectionEnd ?? form.content.length
+  const before = form.content.slice(0, cursor)
+  const after = form.content.slice(cursor)
+  const lead = !before || before.endsWith('\n\n') ? '' : before.endsWith('\n') ? '\n' : '\n\n'
+  const trail = after.startsWith('\n\n') ? '' : after.startsWith('\n') ? '\n' : '\n\n'
+  editBody(cursor, cursor, lead + images.map(image => image.placeholder).join('\n\n') + trail)
+
+  imagesUploading.value += images.length
+  await Promise.all(images.map(async ({ file, placeholder }) => {
+    try {
+      const src = await uploadImage(file, 'posts')
+      replacePlaceholder(placeholder, `![${altFromFile(file)}](${src})`)
+    }
+    catch (err: any) {
+      replacePlaceholder(placeholder, '')
+      toast.add({ title: `${file.name} was not uploaded`, description: err?.data?.message ?? err.message, color: 'error' })
+    }
+    finally {
+      imagesUploading.value--
+    }
+  }))
+}
+
+function pickImages(e: Event) {
+  const input = e.target as HTMLInputElement
+  addImages([...(input.files ?? [])])
+  input.value = ''
+}
+
+function pasteImages(e: ClipboardEvent) {
+  const files = [...(e.clipboardData?.files ?? [])]
+  // Text copied from Word or Excel comes with a picture of itself: paste the text
+  if (!files.length || e.clipboardData?.types.includes('text/plain')) return
+  e.preventDefault()
+  addImages(files)
+}
+
+// Without this, the browser opens a dropped image instead of handing it over
+function allowImageDrop(e: DragEvent) {
+  if (e.dataTransfer?.types.includes('Files')) e.preventDefault()
+}
+
+function dropImages(e: DragEvent) {
+  const files = [...(e.dataTransfer?.files ?? [])]
+  // Dragged text still drops as usual
+  if (!files.length) return
+  e.preventDefault()
+  addImages(files)
 }
 
 function submit() {
@@ -119,8 +197,12 @@ function counterClass(length: number, ideal: number, max: number) {
         </UFormField>
 
         <div>
-          <div class="mb-3 flex items-center justify-between gap-3">
-            <span class="font-semibold text-ink">Body</span>
+          <div class="mb-3 flex flex-wrap items-center gap-3">
+            <span class="mr-auto font-semibold text-ink">Body</span>
+            <template v-if="tab === 'write'">
+              <UButton icon="i-lucide-image-plus" color="neutral" variant="outline" size="sm" :loading="imagesUploading > 0" @click="imagePicker?.click()">Add images</UButton>
+              <input ref="imagePicker" type="file" multiple :accept="imageTypes" class="hidden" @change="pickImages">
+            </template>
             <div class="inline-flex rounded-full border-3 border-line bg-panel p-1 shadow-comic-sm">
               <button
                 v-for="t in (['write', 'preview'] as const)"
@@ -137,17 +219,22 @@ function counterClass(length: number, ideal: number, max: number) {
 
           <UTextarea
             v-if="tab === 'write'"
+            ref="body"
             v-model="form.content"
             :rows="22"
             class="w-full"
             :ui="{ base: 'font-mono text-sm leading-relaxed' }"
             placeholder="# Write your post in Markdown…"
+            @paste="pasteImages"
+            @dragover="allowImageDrop"
+            @drop="dropImages"
           />
           <article v-else class="prose prose-comic min-h-96 max-w-none rounded-xl border-2 border-line bg-paper p-6">
             <MDC v-if="form.content" :value="form.content" />
             <p v-else class="text-ink-soft">Nothing to preview yet.</p>
           </article>
           <p class="mt-2 text-sm text-ink-soft">Markdown: ## for headings, **bold**, lists, links and ``` code blocks.</p>
+          <p class="mt-1 text-sm text-ink-soft">Images: add as many as you like with the button, or paste or drop them in the text (PNG, JPG, WebP or GIF, up to 4 MB each). Describe each one between its [square brackets] for screen readers.</p>
         </div>
       </div>
     </AdminPanel>
@@ -219,7 +306,7 @@ function counterClass(length: number, ideal: number, max: number) {
           <UIcon :name="uploading ? 'i-lucide-loader-circle' : 'i-lucide-image-up'" class="size-7 text-lavender-deep" :class="uploading && 'animate-spin'" />
           <span class="font-semibold text-ink">{{ form.coverImage ? 'Replace image' : 'Upload an image' }}</span>
           PNG, JPG, WebP or GIF, up to 4 MB
-          <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="sr-only" @change="uploadCover">
+          <input type="file" :accept="imageTypes" class="sr-only" @change="uploadCover">
         </label>
         <UFormField v-if="form.coverImage" label="Alt text" help="Describe the image for screen readers and image search." class="mt-4">
           <UInput v-model="form.coverAlt" :maxlength="300" placeholder="e.g. A terminal window with colourful output" class="w-full" />
@@ -227,7 +314,7 @@ function counterClass(length: number, ideal: number, max: number) {
       </AdminPanel>
 
       <div class="flex flex-wrap gap-3">
-        <UButton type="submit" size="xl" icon="i-lucide-save" :loading="saving">Save changes</UButton>
+        <UButton type="submit" size="xl" icon="i-lucide-save" :loading="saving" :disabled="imagesUploading > 0">Save changes</UButton>
         <UButton to="/admin/posts" color="neutral" variant="outline" size="xl">Cancel</UButton>
       </div>
     </div>
