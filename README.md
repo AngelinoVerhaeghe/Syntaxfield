@@ -47,6 +47,13 @@ npm run dev
 - After changing the schema: run `npx nuxt db generate` and commit `server/db/migrations`.
 - Before opening a pull request: `npm run typecheck` and `npm run build`. CI (`.github/workflows/ci.yml`) runs both on every pull request to `main`, and fails if a schema change has no migration.
 
+## Writing posts
+
+- Posts are written in Markdown under **Admin → Posts**, with a **Preview** tab next to the text.
+- **Images in a post:** use **Add images** (several at once), or paste or drop them in the text. They are placed at the cursor. PNG, JPG, WebP or GIF, up to 4 MB each.
+- The text between the `[ ]` of an image is its alt text. It starts as the file name, so change it to a real description.
+- Removing an image or cover from a post doesn't delete the uploaded file.
+
 ## Environment variables
 
 | Variable | Description |

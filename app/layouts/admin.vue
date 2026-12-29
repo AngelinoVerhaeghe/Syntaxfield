@@ -40,14 +40,17 @@ async function logout() {
       <TheLogo to="/admin" />
       <div class="flex items-center gap-3">
         <ThemeSwitch />
-        <UAvatar :src="user?.avatar" :alt="user?.login" size="md" />
-        <UButton icon="i-lucide-log-out" color="neutral" variant="outline" size="sm" aria-label="Sign out" title="Sign out" @click="logout" />
+        <!-- On desktop these are at the bottom of the sidebar -->
+        <div class="flex items-center gap-3 lg:hidden">
+          <UAvatar :src="user?.avatar" :alt="user?.login" size="md" />
+          <UButton icon="i-lucide-log-out" color="neutral" variant="outline" size="sm" aria-label="Sign out" title="Sign out" @click="logout" />
+        </div>
       </div>
     </header>
 
     <div class="lg:flex lg:h-[calc(100dvh-4rem)]">
       <!-- Sidebar -->
-      <aside class="shrink-0 px-4 py-4 lg:w-64 lg:py-5">
+      <aside class="shrink-0 px-4 py-4 lg:flex lg:w-64 lg:flex-col lg:overflow-y-auto lg:py-5">
         <nav class="flex flex-wrap gap-x-6 gap-y-4 lg:flex-col lg:gap-5" aria-label="Admin">
           <div v-for="(group, gi) in groups" :key="group.label" class="animate-slide-left" :style="{ animationDelay: `${gi * 60}ms` }">
             <p class="comic-caption -rotate-2 bg-lemon px-2.5 py-0 text-base shadow-none">{{ group.label }}</p>
@@ -69,6 +72,18 @@ async function logout() {
             </ul>
           </div>
         </nav>
+
+        <!-- Who is signed in, level with the bottom of the content panel -->
+        <div class="mt-auto hidden pt-6 lg:block">
+          <div class="flex items-center gap-2.5 rounded-2xl border-3 border-line bg-panel p-2.5 shadow-comic-sm">
+            <UAvatar :src="user?.avatar" :alt="user?.login" size="md" class="shrink-0" />
+            <div class="min-w-0 flex-1 leading-tight">
+              <p class="truncate text-sm font-bold" :title="user?.name || user?.login">{{ user?.name || user?.login }}</p>
+              <p v-if="user?.name" class="truncate text-xs text-ink-soft" :title="user.login">@{{ user.login }}</p>
+            </div>
+            <UButton icon="i-lucide-log-out" color="neutral" variant="outline" size="sm" class="shrink-0" aria-label="Sign out" title="Sign out" @click="logout" />
+          </div>
+        </div>
       </aside>
 
       <!-- Content: one big comic panel that scrolls on its own on desktop -->
