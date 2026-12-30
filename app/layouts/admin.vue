@@ -11,7 +11,8 @@ const groups: { label: string, items: NavItem[] }[] = [
       { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', to: '/admin', exact: true },
       { label: 'Posts', icon: 'i-lucide-rocket', to: '/admin/posts' },
       { label: 'Categories', icon: 'i-lucide-folder', to: '/admin/categories' },
-      { label: 'Tags', icon: 'i-lucide-tag', to: '/admin/tags' }
+      { label: 'Tags', icon: 'i-lucide-tag', to: '/admin/tags' },
+      { label: 'Images', icon: 'i-lucide-images', to: '/admin/images' }
     ]
   },
   {
