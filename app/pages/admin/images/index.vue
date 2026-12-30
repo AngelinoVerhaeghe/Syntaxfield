@@ -3,6 +3,7 @@ definePageMeta({ layout: 'admin', middleware: 'admin' })
 useHead({ title: 'Images' })
 
 const toast = useToast()
+const confirm = useConfirm()
 const { data: images, error } = await useFetch('/api/admin/images')
 
 type Image = NonNullable<typeof images.value>[number]
@@ -26,8 +27,15 @@ const address = (image: Image) => `/images/${encodeURI(image.pathname)}`
 const deleting = ref(false)
 
 async function remove(list: Image[]) {
-  const what = list.length === 1 ? `"${fileName(list[0]!)}"` : `all ${list.length} unused images`
-  if (!confirm(`Delete ${what}? This can't be undone. Images in a post you haven't saved yet also count as unused.`)) return
+  const single = list.length === 1 ? list[0]! : undefined
+  const confirmed = await confirm({
+    title: single ? 'Delete this image?' : `Delete ${list.length} images?`,
+    text: `${single ? `"${fileName(single)}"` : 'Every unused image'} will be deleted. This can't be undone.`,
+    note: 'Images in a post you haven\'t saved yet also count as unused.',
+    image: single && address(single),
+    confirmLabel: single ? undefined : `Delete all ${list.length}`
+  })
+  if (!confirmed) return
 
   deleting.value = true
   try {

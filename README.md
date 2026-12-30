@@ -30,6 +30,7 @@ The homepage shows published posts; the posts in the other screenshots are sampl
 | ![Category edit page in light mode](docs/screenshots/category-edit-light.png) | ![Category edit page in dark mode](docs/screenshots/category-edit-dark.png) |
 | ![Tags overview in light mode](docs/screenshots/tags-light.png) | ![Tags overview in dark mode](docs/screenshots/tags-dark.png) |
 | ![Images overview in light mode](docs/screenshots/images-light.png) | ![Images overview in dark mode](docs/screenshots/images-dark.png) |
+| ![Confirmation before deleting an image, in light mode](docs/screenshots/confirm-light.png) | ![Confirmation before deleting an image, in dark mode](docs/screenshots/confirm-dark.png) |
 
 | Sign in | Social preview image |
 |---|---|
@@ -55,6 +56,7 @@ npm run dev
 - The text between the `[ ]` of an image is its alt text. It starts as the file name, so change it to a real description.
 - Removing or replacing an image or cover deletes the uploaded file when you save, and deleting a post deletes its images. A file that another post still uses is kept.
 - **Admin → Images** shows every uploaded image and which posts use it. Images uploaded in an editor you leave without saving end up there as **Unused**, where you can delete them.
+- Deleting anything in the admin asks for confirmation first and can't be undone.
 
 ## Environment variables
 
