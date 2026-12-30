@@ -38,7 +38,7 @@ async function logout() {
   <div class="min-h-screen bg-frame text-ink antialiased [background-image:radial-gradient(var(--dots)_1.5px,transparent_1.6px)] [background-size:18px_18px] lg:h-dvh lg:overflow-hidden">
     <!-- Top bar -->
     <header class="flex h-16 items-center justify-between gap-3 border-b-3 border-line bg-panel px-4 lg:border-0 lg:bg-transparent lg:px-6">
-      <TheLogo to="/admin" />
+      <TheLogo to="/admin" compact />
       <div class="flex items-center gap-3">
         <ThemeSwitch />
         <!-- On desktop these are at the bottom of the sidebar -->
