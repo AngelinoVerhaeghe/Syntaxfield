@@ -29,6 +29,7 @@ The homepage shows published posts; the posts in the other screenshots are sampl
 | ![Categories overview in light mode](docs/screenshots/categories-light.png) | ![Categories overview in dark mode](docs/screenshots/categories-dark.png) |
 | ![Category edit page in light mode](docs/screenshots/category-edit-light.png) | ![Category edit page in dark mode](docs/screenshots/category-edit-dark.png) |
 | ![Tags overview in light mode](docs/screenshots/tags-light.png) | ![Tags overview in dark mode](docs/screenshots/tags-dark.png) |
+| ![Images overview in light mode](docs/screenshots/images-light.png) | ![Images overview in dark mode](docs/screenshots/images-dark.png) |
 
 | Sign in | Social preview image |
 |---|---|
