@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm'
 
 export default defineEventHandler(async (event) => {
   const id = Number(getRouterParam(event, 'id'))
-  const { tagIds, ...body } = await readValidatedBody(event, postInput.parse)
+  const { tagIds, uploads, ...body } = await readValidatedBody(event, postInput.parse)
 
   const existing = await db.query.posts.findFirst({ where: eq(schema.posts.id, id) })
   if (!existing) throw createError({ statusCode: 404 })
@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
   const published = existing.status === 'published' ? existing.publishedAt : null
   const publishedAt = body.publishedAt ?? (body.status === 'published' ? (published ?? new Date()) : null)
 
-  return db.transaction(async (tx) => {
+  const saved = await db.transaction(async (tx) => {
     const [post] = await tx.update(schema.posts).set({
       ...body,
       slug: body.slug ? slugify(body.slug) : existing.slug,
@@ -23,4 +23,7 @@ export default defineEventHandler(async (event) => {
     await setPostTags(tx, id, tagIds)
     return { ...post!, tagIds: await getPostTagIds(id, tx) }
   })
+
+  await deleteUnusedImages([existing.coverImage, existing.content, ...uploads])
+  return saved
 })

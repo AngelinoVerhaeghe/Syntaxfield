@@ -52,7 +52,7 @@ npm run dev
 - Posts are written in Markdown under **Admin → Posts**, with a **Preview** tab next to the text.
 - **Images in a post:** use **Add images** (several at once), or paste or drop them in the text. They are placed at the cursor. PNG, JPG, WebP or GIF, up to 4 MB each.
 - The text between the `[ ]` of an image is its alt text. It starts as the file name, so change it to a real description.
-- Removing an image or cover from a post doesn't delete the uploaded file.
+- Removing or replacing an image or cover deletes the uploaded file when you save, and deleting a post deletes its images. A file that another post still uses is kept. Images uploaded in an editor you leave without saving stay in storage.
 
 ## Environment variables
 
