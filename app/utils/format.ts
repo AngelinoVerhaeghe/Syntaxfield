@@ -9,3 +9,7 @@ export const pastels = ['bg-lemon', 'bg-mint', 'bg-rose', 'bg-sky', 'bg-peach'] 
 export function pastel(index: number) {
   return pastels[index % pastels.length]
 }
+
+export function formatSize(bytes: number) {
+  return bytes < 1_000_000 ? `${Math.ceil(bytes / 1000)} KB` : `${(bytes / 1_000_000).toFixed(1)} MB`
+}
