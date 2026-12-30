@@ -18,6 +18,7 @@ const kinds = {
 export function useTaxonomyAdmin(kind: TaxonomyKind) {
   const { label, path, usage } = kinds[kind]
   const toast = useToast()
+  const confirm = useConfirm()
   const saving = ref(false)
 
   function showError(title: string, err: any) {
@@ -44,7 +45,12 @@ export function useTaxonomyAdmin(kind: TaxonomyKind) {
 
   /** Asks first; returns whether it was deleted */
   async function remove(item: { id: number, name: string, posts: number }) {
-    if (!confirm(`Delete the ${kind} "${item.name}"?${item.posts ? ` ${usage(item.posts)}` : ''}`)) return false
+    const confirmed = await confirm({
+      title: `Delete this ${kind}?`,
+      text: `"${item.name}" will be deleted. This can't be undone.`,
+      note: item.posts ? usage(item.posts) : undefined
+    })
+    if (!confirmed) return false
     try {
       await $fetch<unknown>(`/api/admin/${path}/${item.id}`, { method: 'DELETE' })
       toast.add({ title: `${label} deleted`, icon: 'i-lucide-trash-2' })

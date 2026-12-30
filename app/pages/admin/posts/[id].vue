@@ -4,6 +4,7 @@ useHead({ title: 'Edit post' })
 
 const route = useRoute()
 const toast = useToast()
+const confirm = useConfirm()
 const saving = ref(false)
 
 const { data: post } = await useFetch(`/api/admin/posts/${route.params.id}`)
@@ -23,7 +24,12 @@ async function save(data: any) {
 }
 
 async function remove() {
-  if (!post.value || !confirm(`Delete "${post.value.title}" and its images?`)) return
+  if (!post.value) return
+  const confirmed = await confirm({
+    title: 'Delete this post?',
+    text: `"${post.value.title}" will be deleted, together with the images that only this post uses. This can't be undone.`
+  })
+  if (!confirmed) return
   await $fetch(`/api/admin/posts/${post.value.id}`, { method: 'DELETE' })
   toast.add({ title: 'Post deleted', icon: 'i-lucide-trash-2' })
   await navigateTo('/admin/posts')

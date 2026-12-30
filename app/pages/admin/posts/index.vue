@@ -9,6 +9,7 @@ const UButton = resolveComponent('UButton')
 const NuxtLink = resolveComponent('NuxtLink')
 
 const toast = useToast()
+const confirm = useConfirm()
 const status = ref<'all' | 'draft' | 'published'>('all')
 const { data: posts, refresh } = await useFetch('/api/admin/posts')
 const { data: categories } = await useFetch('/api/admin/categories')
@@ -22,7 +23,11 @@ const filtered = computed(() =>
 const categoryName = (id: number | null) => categories.value?.find(c => c.id === id)?.name ?? '—'
 
 async function remove(post: Post) {
-  if (!confirm(`Delete "${post.title}" and its images?`)) return
+  const confirmed = await confirm({
+    title: 'Delete this post?',
+    text: `"${post.title}" will be deleted, together with the images that only this post uses. This can't be undone.`
+  })
+  if (!confirmed) return
   await $fetch(`/api/admin/posts/${post.id}`, { method: 'DELETE' })
   toast.add({ title: 'Post deleted', icon: 'i-lucide-trash-2' })
   await refresh()
