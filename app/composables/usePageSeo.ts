@@ -45,4 +45,7 @@ export function usePageSeo(options: PageSeoOptions = {}) {
     kicker: options.kicker ?? 'The Syntaxfield journal',
     accent: options.accent ?? '#e9e0f8'
   })
+
+  // The canonical address, for share links
+  return { url }
 }

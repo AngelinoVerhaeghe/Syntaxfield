@@ -10,7 +10,7 @@ if (error.value) {
 
 const p = post.value!
 
-usePageSeo({
+const { url } = usePageSeo({
   title: p.seoTitle || p.title,
   description: p.seoDescription || p.excerpt,
   cardTitle: p.title,
@@ -93,6 +93,8 @@ useSchemaOrg([
             <nav v-if="post.tags.length" class="mt-10 flex flex-wrap gap-3 border-t-3 border-dashed border-line/30 pt-8" aria-label="Tags">
               <PillLink v-for="tag in post.tags" :key="tag.slug" :to="`/tag/${tag.slug}`">#{{ tag.name }}</PillLink>
             </nav>
+
+            <ShareBar :url="url" :title="post.title" class="mt-10 border-t-3 border-dashed border-line/30 pt-8" />
           </article>
 
           <!-- Stays in view while reading, below the header that drops in when scrolling up -->
