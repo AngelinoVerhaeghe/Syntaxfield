@@ -18,7 +18,9 @@ export const postInput = z.object({
     .refine(date => date.getTime() <= Date.now() + 5 * 60_000, 'The post date can\'t be in the future')
     .optional().nullable(),
   categoryId: z.number().int().optional().nullable(),
-  tagIds: z.array(z.number().int().positive()).max(10).default([])
+  tagIds: z.array(z.number().int().positive()).max(10).default([]),
+  // Images uploaded while editing, so the ones that didn't end up in the post can be deleted
+  uploads: z.array(z.string()).default([])
 })
 
 export const categoryInput = z.object({

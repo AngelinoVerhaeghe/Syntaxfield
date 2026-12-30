@@ -23,7 +23,7 @@ async function save(data: any) {
 }
 
 async function remove() {
-  if (!post.value || !confirm(`Delete "${post.value.title}"?`)) return
+  if (!post.value || !confirm(`Delete "${post.value.title}" and its images?`)) return
   await $fetch(`/api/admin/posts/${post.value.id}`, { method: 'DELETE' })
   toast.add({ title: 'Post deleted', icon: 'i-lucide-trash-2' })
   await navigateTo('/admin/posts')

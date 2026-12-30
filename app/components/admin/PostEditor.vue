@@ -55,6 +55,8 @@ const tagOptions = computed(() => existingTags.value?.map(tag => ({ label: `#${t
 
 const tab = ref<'write' | 'preview'>('write')
 const uploading = ref(false)
+// Everything uploaded in this editor. On saving, the server deletes what the post doesn't use.
+const uploads: string[] = []
 const toast = useToast()
 
 async function uploadCover(e: Event) {
@@ -64,6 +66,7 @@ async function uploadCover(e: Event) {
   uploading.value = true
   try {
     form.coverImage = await uploadImage(file, 'covers')
+    uploads.push(form.coverImage)
   }
   catch (err: any) {
     toast.add({ title: 'Upload failed', description: err?.data?.message ?? err.message, color: 'error' })
@@ -116,6 +119,7 @@ async function addImages(files: File[]) {
   await Promise.all(images.map(async ({ file, placeholder }) => {
     try {
       const src = await uploadImage(file, 'posts')
+      uploads.push(src)
       replacePlaceholder(placeholder, `![${altFromFile(file)}](${src})`)
     }
     catch (err: any) {
@@ -158,6 +162,7 @@ function dropImages(e: DragEvent) {
 function submit() {
   emit('save', {
     ...form,
+    uploads,
     publishedAt: publishedAt(),
     slug: form.slug || undefined,
     excerpt: form.excerpt || undefined,
@@ -234,7 +239,7 @@ function counterClass(length: number, ideal: number, max: number) {
             <p v-else class="text-ink-soft">Nothing to preview yet.</p>
           </article>
           <p class="mt-2 text-sm text-ink-soft">Markdown: ## for headings, **bold**, lists, links and ``` code blocks.</p>
-          <p class="mt-1 text-sm text-ink-soft">Images: add as many as you like with the button, or paste or drop them in the text (PNG, JPG, WebP or GIF, up to 4 MB each). Describe each one between its [square brackets] for screen readers.</p>
+          <p class="mt-1 text-sm text-ink-soft">Images: add as many as you like with the button, or paste or drop them in the text (PNG, JPG, WebP or GIF, up to 4 MB each). Describe each one between its [square brackets] for screen readers. Removing one also deletes its file when you save, unless another post uses it.</p>
         </div>
       </div>
     </AdminPanel>

@@ -22,7 +22,7 @@ const filtered = computed(() =>
 const categoryName = (id: number | null) => categories.value?.find(c => c.id === id)?.name ?? '—'
 
 async function remove(post: Post) {
-  if (!confirm(`Delete "${post.title}"?`)) return
+  if (!confirm(`Delete "${post.title}" and its images?`)) return
   await $fetch(`/api/admin/posts/${post.id}`, { method: 'DELETE' })
   toast.add({ title: 'Post deleted', icon: 'i-lucide-trash-2' })
   await refresh()
